@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEWISE | Eco World</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ scroll-behavior:smooth;
+}
+
+:root{
+ --bg:#080d20;
+ --card:#121c39;
+ --purple:#a855f7;
+ --blue:#398bff;
+ --cyan:#20e5e9;
+ --green:#36e69b;
+ --pink:#ff65c7;
+ --text:#f4f7ff;
+ --muted:#b9c5e2;
+}
+
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ overflow-x:hidden;
+}
+
+body::before{
+ content:"";
+ position:fixed;
+ width:450px;
+ height:450px;
+ top:100px;
+ left:-180px;
+ background:#7435e9;
+ filter:blur(170px);
+ opacity:.22;
+ z-index:-1;
+}
+
+body::after{
+ content:"";
+ position:fixed;
+ width:450px;
+ height:450px;
+ bottom:0;
+ right:-180px;
+ background:#008cff;
+ filter:blur(170px);
+ opacity:.2;
+ z-index:-1;
+}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(7,13,32,.93);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #526bff55;
+ padding:17px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+
+.logo{
+ font-size:25px;
+ font-weight:900;
+ background:linear-gradient(90deg,#b65cff,#32dfff);
+ background-clip:text;
+ color:transparent;
+}
+
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:15px;
+}
+
+nav a{
+ text-decoration:none;
+ color:#d9e4ff;
+ font-size:13px;
+ transition:.3s;
+}
+
+nav a:hover{color:var(--cyan);}
+
+.hero{
+ min-height:510px;
+ padding:85px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:35px;
+ background:
+ radial-gradient(circle at 80% 40%,#1b70a855,transparent 38%),
+ linear-gradient(120deg,#101a3a,#10102d);
+}
+
+.hero-content{
+ max-width:650px;
+}
+
+.tag{
+ display:inline-block;
+ padding:9px 17px;
+ border-radius:30px;
+ color:var(--green);
+ border:1px solid #36e69b77;
+ background:#36e69b12;
+ margin-bottom:22px;
+}
+
+.hero h1{
+ font-size:clamp(40px,6vw,70px);
+ line-height:1.1;
+ margin-bottom:20px;
+}
+
+.gradient{
+ background:linear-gradient(90deg,#a855f7,#28d9ff,#43efa3);
+ background-clip:text;
+ color:transparent;
+}
+
+.hero p{
+ color:var(--muted);
+ line-height:1.8;
+ font-size:16px;
+ margin-bottom:28px;
+}
+
+.btn{
+ display:inline-block;
+ padding:14px 23px;
+ border-radius:13px;
+ background:linear-gradient(120deg,#a855f7,#287cff);
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ box-shadow:0 8px 25px #693fff55;
+ transition:.3s;
+}
+
+.btn:hover{
+ transform:translateY(-5px) scale(1.03);
+ box-shadow:0 12px 30px #24baff66;
+}
+
+.earth{
+ width:min(300px,80vw);
+ height:min(300px,80vw);
+ border-radius:50%;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:130px;
+ background:radial-gradient(circle at 35% 30%,#72eaff,#2765b5 45%,#102044 75%);
+ box-shadow:0 0 30px #22caff,0 0 80px #7545ff77,
+ inset -25px -20px 45px #06122e;
+ animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-4deg)}
+ 50%{transform:translateY(-18px) rotate(4deg)}
+}
+
+section{
+ padding:65px 7%;
+ scroll-margin-top:85px;
+}
+
+.section-title{
+ text-align:center;
+ font-size:clamp(27px,4vw,39px);
+ margin-bottom:12px;
+}
+
+.section-sub{
+ text-align:center;
+ color:var(--muted);
+ margin:0 auto 38px;
+ max-width:720px;
+ line-height:1.7;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+ gap:23px;
+}
+
+.card{
+ position:relative;
+ background:linear-gradient(145deg,#1b2850,#101831);
+ border:1px solid #7c8cff35;
+ border-radius:21px;
+ padding:25px;
+ box-shadow:9px 9px 22px #030713,
+ -5px -5px 18px #29375b33;
+ transition:.35s;
+ overflow:hidden;
+}
+
+.card::before{
+ content:"";
+ position:absolute;
+ width:100px;
+ height:100px;
+ top:-55px;
+ right:-45px;
+ background:#25dfff;
+ filter:blur(60px);
+ opacity:.22;
+}
+
+.card:hover{
+ transform:translateY(-9px) perspective(900px) rotateX(2deg);
+ border-color:#35dfff;
+ box-shadow:0 15px 35px #168dff30;
+}
+
+.icon{
+ font-size:39px;
+ margin-bottom:15px;
+}
+
+.card h3{
+ color:#7eeaff;
+ margin-bottom:13px;
+ font-size:20px;
+}
+
+.card p,.card li{
+ color:#c3cde7;
+ line-height:1.75;
+ font-size:14px;
+}
+
+.card ul{
+ padding-left:20px;
+ margin-top:12px;
+}
+
+.card li{margin-bottom:6px;}
+
+.feature{
+ background:linear-gradient(120deg,#122d3d,#17214a);
+ border:1px solid #37d9db55;
+ border-radius:22px;
+ padding:30px;
+ margin-top:25px;
+ line-height:1.8;
+}
+
+.feature h3{
+ color:#40e9ca;
+ margin-bottom:12px;
+ font-size:23px;
+}
+
+.highlight{
+ color:#62e9ff;
+ font-weight:bold;
+}
+
+.info-list{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:17px;
+ margin-top:25px;
+}
+
+.info{
+ background:#172444;
+ border-left:4px solid var(--cyan);
+ border-radius:12px;
+ padding:18px;
+ line-height:1.7;
+ color:#d4def5;
+}
+
+.info strong{
+ display:block;
+ color:#69e9ff;
+ margin-bottom:6px;
+}
+
+.table-wrap{
+ overflow-x:auto;
+ border-radius:15px;
+ margin-top:20px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:550px;
+ background:#111c38;
+}
+
+th,td{
+ padding:15px;
+ border:1px solid #53648b55;
+ text-align:left;
+ line-height:1.6;
+}
+
+th{
+ background:#293e72;
+ color:#6deaff;
+}
+
+td{color:#d1dbf1;}
+
+.quote{
+ text-align:center;
+ font-size:22px;
+ line-height:1.7;
+ padding:35px;
+ border-radius:20px;
+ background:linear-gradient(120deg,#52238d55,#006c9c55);
+ border:1px solid #9b74ff77;
+}
+
+.quiz-box{
+ max-width:750px;
+ margin:auto;
+ padding:28px;
+ border-radius:22px;
+ background:linear-gradient(145deg,#1c2850,#10172e);
+ border:1px solid #6f9bff66;
+ box-shadow:0 12px 35px #0008;
+}
+
+.quiz-box h3{
+ color:#62eaff;
+ margin-bottom:20px;
+ line-height:1.6;
+}
+
+.quiz-option{
+ display:block;
+ padding:14px;
+ margin:11px 0;
+ border:1px solid #52658f;
+ border-radius:12px;
+ cursor:pointer;
+ color:#e4ecff;
+ transition:.2s;
+}
+
+.quiz-option:hover{
+ background:#293d70;
+ border-color:#36dcff;
+}
+
+.quiz-option input{
+ margin-right:10px;
+ accent-color:#29dfff;
+}
+
+.quiz-btn{
+ margin-top:18px;
+ border:none;
+ padding:13px 23px;
+ border-radius:12px;
+ background:linear-gradient(90deg,#9e50f5,#238cff);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+#quizResult{
+ margin-top:18px;
+ color:#55f0bd;
+ font-weight:bold;
+ line-height:1.7;
+}
+
+footer{
+ padding:40px 6%;
+ text-align:center;
+ background:#080d1c;
+ border-top:1px solid #637cff44;
+ color:#aab8d7;
+ line-height:2;
+}
+
+footer strong{color:#55e5ff;}
+
+.top-btn{
+ position:fixed;
+ right:20px;
+ bottom:20px;
+ z-index:99;
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ border:none;
+ color:white;
+ background:linear-gradient(130deg,#a855f7,#168fff);
+ font-size:20px;
+ cursor:pointer;
+ box-shadow:0 0 20px #3c9dff88;
+}
+
+@media(max-width:700px){
+ header{flex-direction:column;}
+ nav{justify-content:center;gap:12px;}
+ .hero{text-align:center;padding-top:65px;}
+ .hero-content{margin:auto;}
+ section{padding:48px 5%;}
+ .earth{font-size:100px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🌍 LIFEWISE</div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="#about">About</a>
+  <a href="#ecosystem">Ecosystem</a>
+  <a href="#pollution">Pollution</a>
+  <a href="#climate">Climate</a>
+  <a href="#solutions">Solutions</a>
+  <a href="#quiz">Quiz</a>
+ </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+ <div class="hero-content">
+  <span class="tag">🌱 Explore Our Beautiful Planet</span>
+  <h1>Welcome to <span class="gradient">ECO WORLD</span></h1>
+  <p>
+   Discover the secrets of our planet, understand environmental
+   challenges and learn how small actions can create a greener,
+   cleaner and healthier future for everyone.
+  </p>
+  <a href="#about" class="btn">Explore Environment 🌿</a>
+ </div>
+ <div class="earth">🌎</div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+ <h2 class="section-title">🌍 What is Environment?</h2>
+ <p class="section-sub">
+  Environment means everything that surrounds us and supports life.
+  It includes living organisms and non-living things.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🌳</div>
+   <h3>Natural Environment</h3>
+   <p>
+    It includes forests, mountains, rivers, oceans, air,
+    soil and wildlife. Nature provides essential resources
+    for living organisms.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🏙️</div>
+   <h3>Human-made Environment</h3>
+   <p>
+    It includes buildings, roads, bridges, industries,
+    transport systems and other structures created by humans.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">👨‍👩‍👧‍👦</div>
+   <h3>Social Environment</h3>
+   <p>
+    It includes people, families, communities, cultures,
+    traditions, institutions and relationships.
+   </p>
+  </div>
+ </div>
+
+ <div class="feature">
+  <h3>Why is Environment Important?</h3>
+  The environment provides:
+  <div class="info-list">
+   <div class="info"><strong>🌬️ Clean Air</strong>Oxygen for breathing and gases needed by plants.</div>
+   <div class="info"><strong>💧 Water</strong>Water for drinking, farming and ecosystems.</div>
+   <div class="info"><strong>🌾 Food</strong>Plants, crops and other natural food resources.</div>
+   <div class="info"><strong>🏡 Shelter</strong>Habitats and materials for living organisms.</div>
+   <div class="info"><strong>⚡ Energy</strong>Sunlight, wind, water and other energy resources.</div>
+   <div class="info"><strong>🌱 Balance</strong>Natural processes that support life on Earth.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ECOSYSTEM -->
+
+<section id="ecosystem">
+ <h2 class="section-title">🌿 Ecosystem & Biodiversity</h2>
+ <p class="section-sub">
+  An ecosystem is a community of living organisms interacting
+  with one another and with their physical surroundings.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🌱</div>
+   <h3>Producers</h3>
+   <p>
+    Green plants and algae make their own food using sunlight
+    through photosynthesis. They form the base of most food chains.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🐅</div>
+   <h3>Consumers</h3>
+   <p>
+    Animals depend on plants or other animals for food.
+    They include herbivores, carnivores and omnivores.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🍄</div>
+   <h3>Decomposers</h3>
+   <p>
+    Bacteria and fungi break down dead organic matter and
+    return nutrients to the environment.
+   </p>
+  </div>
+ </div>
+
+ <div class="feature">
+  <h3>What is Biodiversity?</h3>
+  Biodiversity means the variety of life on Earth, including
+  different plants, animals, microorganisms and ecosystems.
+  <div class="info-list">
+   <div class="info"><strong>🌳 Forest Biodiversity</strong>Different trees, birds, insects and mammals.</div>
+   <div class="info"><strong>🐠 Marine Biodiversity</strong>Fish, coral reefs, sea turtles and marine plants.</div>
+   <div class="info"><strong>🦋 Species Diversity</strong>Variety of species living in a particular region.</div>
+  </div>
+ </div>
+
+ <div class="feature">
+  <h3>Food Chain Example</h3>
+  <p>
+   ☀️ Sun → 🌿 Grass → 🦗 Grasshopper → 🐸 Frog → 🐍 Snake → 🦅 Eagle
+  </p>
+  <p>
+   Energy flows from one organism to another through feeding
+   relationships. A food web connects many food chains.
+  </p>
+ </div>
+</section>
+
+<!-- POLLUTION -->
+
+<section id="pollution">
+ <h2 class="section-title">🏭 Types of Pollution</h2>
+ <p class="section-sub">
+  Pollution occurs when harmful substances or forms of energy
+  enter the environment and cause undesirable changes.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🌫️</div>
+   <h3>Air Pollution</h3>
+   <p>
+    Air pollution is caused by harmful gases and particles
+    released from vehicles, factories, burning fuels and fires.
+   </p>
+   <ul>
+    <li>Smoke and dust</li>
+    <li>Vehicle emissions</li>
+    <li>Industrial gases</li>
+   </ul>
+   <p><span class="highlight">Solutions:</span> Public transport, clean energy and cleaner industrial technology.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌊</div>
+   <h3>Water Pollution</h3>
+   <p>
+    It happens when harmful chemicals, sewage, plastics
+    and other waste contaminate rivers, lakes and oceans.
+   </p>
+   <ul>
+    <li>Industrial waste</li>
+    <li>Untreated sewage</li>
+    <li>Plastic waste</li>
+   </ul>
+   <p><span class="highlight">Solutions:</span> Treat wastewater and prevent waste from entering water bodies.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🗑️</div>
+   <h3>Soil Pollution</h3>
+   <p>
+    Soil pollution occurs when chemicals, pesticides,
+    industrial waste and plastic contaminate the soil.
+   </p>
+   <ul>
+    <li>Excessive chemicals</li>
+    <li>Improper waste disposal</li>
+    <li>Industrial contamination</li>
+   </ul>
+   <p><span class="highlight">Solutions:</span> Composting, safe disposal and responsible farming.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🔊</div>
+   <h3>Noise Pollution</h3>
+   <p>
+    Unwanted or excessive sound from traffic, machines,
+    loudspeakers and construction can disturb people and wildlife.
+   </p>
+   <ul>
+    <li>Traffic horns</li>
+    <li>Loud machinery</li>
+    <li>Very loud music</li>
+   </ul>
+   <p><span class="highlight">Solutions:</span> Follow noise limits and use quieter technology.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">💡</div>
+   <h3>Light Pollution</h3>
+   <p>
+    Excessive or poorly directed artificial light can
+    disturb sleep, wildlife and the view of the night sky.
+   </p>
+   <p><span class="highlight">Solutions:</span> Use shielded lights and switch off unnecessary lighting.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🔥</div>
+   <h3>Thermal Pollution</h3>
+   <p>
+    It occurs when human activities change the temperature
+    of natural water bodies, often affecting aquatic life.
+   </p>
+   <p><span class="highlight">Solutions:</span> Proper cooling systems and controlled discharge.</p>
+  </div>
+ </div>
+</section>
+
+<!-- CLIMATE CHANGE -->
+
+<section id="climate">
+ <h2 class="section-title">🌡️ Climate Change & Global Warming</h2>
+ <p class="section-sub">
+  Climate change refers to long-term changes in Earth's
+  temperatures and weather patterns.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🌡️</div>
+   <h3>Global Warming</h3>
+   <p>
+    Global warming is the long-term rise in Earth's average
+    surface temperature, mainly caused by human greenhouse
+    gas emissions.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">☁️</div>
+   <h3>Greenhouse Effect</h3>
+   <p>
+    Greenhouse gases trap some of the heat radiated from
+    Earth's surface, keeping the planet warm enough for life.
+    Human activities strengthen this effect.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🏭</div>
+   <h3>Greenhouse Gases</h3>
+   <p>
+    Important greenhouse gases include carbon dioxide,
+    methane, nitrous oxide and water vapour.
+   </p>
+  </div>
+ </div>
+
+ <div class="feature">
+  <h3>Major Causes of Climate Change</h3>
+  <ul>
+   <li>Burning coal, oil and natural gas.</li>
+   <li>Deforestation and land-use changes.</li>
+   <li>Some agricultural and industrial activities.</li>
+   <li>Emissions from transport and electricity generation.</li>
+  </ul>
+ </div>
+
+ <div class="feature">
+  <h3>Effects of Climate Change</h3>
+  <div class="info-list">
+   <div class="info"><strong>🌡️ Rising Temperatures</strong>More frequent and intense heat extremes in many regions.</div>
+   <div class="info"><strong>🧊 Melting Ice</strong>Loss of glaciers and ice sheets contributes to sea-level rise.</div>
+   <div class="info"><strong>🌊 Sea Level Rise</strong>Creates risks for low-lying coastal areas.</div>
+   <div class="info"><strong>🌪️ Extreme Weather</strong>Changes the risks of heatwaves, heavy rainfall and droughts.</div>
+   <div class="info"><strong>🐾 Wildlife Risks</strong>Habitats and food sources can change.</div>
+   <div class="info"><strong>🌾 Food and Water</strong>Can affect agriculture and water availability.</div>
+  </div>
+ </div>
+</section>
+
+<!-- NATURAL RESOURCES -->
+
+<section id="resources">
+ <h2 class="section-title">💧 Natural Resources</h2>
+ <p class="section-sub">
+  Natural resources are materials and sources of energy
+  obtained from nature and used by living organisms.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">💧</div>
+   <h3>Water Resources</h3>
+   <p>
+    Rivers, lakes, groundwater and oceans are important
+    parts of Earth's water systems. Fresh water is essential
+    for drinking, agriculture and ecosystems.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌲</div>
+   <h3>Forest Resources</h3>
+   <p>
+    Forests provide habitats, store carbon, protect soil,
+    influence the water cycle and support livelihoods.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">⛏️</div>
+   <h3>Mineral Resources</h3>
+   <p>
+    Minerals such as iron, copper and bauxite are used
+    in construction, machines and technology.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌞</div>
+   <h3>Solar Energy</h3>
+   <p>
+    Solar energy comes from sunlight and can be used
+    to generate electricity and heat.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌬️</div>
+   <h3>Wind Energy</h3>
+   <p>
+    Wind turbines convert the energy of moving air into
+    electricity without burning fuel during operation.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌊</div>
+   <h3>Hydropower</h3>
+   <p>
+    Hydropower uses moving or falling water to generate
+    electricity. Projects must also consider river ecosystems.
+   </p>
+  </div>
+ </div>
+
+ <div class="feature">
+  <h3>Renewable vs Non-Renewable Resources</h3>
+  <div class="table-wrap">
+   <table>
+    <tr>
+     <th>Renewable Resources</th>
+     <th>Non-Renewable Resources</th>
+    </tr>
+    <tr>
+     <td>Solar energy</td>
+     <td>Coal</td>
+    </tr>
+    <tr>
+     <td>Wind energy</td>
+     <td>Petroleum</td>
+    </tr>
+    <tr>
+     <td>Hydropower</td>
+     <td>Natural gas</td>
+    </tr>
+    <tr>
+     <td>Geothermal energy</td>
+     <td>Many mineral deposits</td>
+    </tr>
+   </table>
+  </div>
+  <p style="margin-top:15px;color:#c7d6ef">
+   Renewable resources can be replenished naturally, while
+   non-renewable resources are limited and form very slowly.
+  </p>
+ </div>
+</section>
+
+<!-- FORESTS -->
+
+<section id="forests">
+ <h2 class="section-title">🌳 Forests & Wildlife Conservation</h2>
+ <p class="section-sub">
+  Forests and wildlife are essential for maintaining
+  ecological balance and biodiversity.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🌲</div>
+   <h3>Importance of Forests</h3>
+   <p>
+    Forests absorb carbon dioxide, store carbon, protect
+    soil, support rainfall patterns and provide habitats.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🐘</div>
+   <h3>Wildlife Protection</h3>
+   <p>
+    Wildlife conservation protects animals and their habitats.
+    National parks, sanctuaries and conservation programmes
+    help protect biodiversity.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🦜</div>
+   <h3>Endangered Species</h3>
+   <p>
+    Endangered species face a high risk of extinction.
+    Habitat loss, illegal hunting and pollution are major threats.
+   </p>
+  </div>
+ </div>
+
+ <div class="feature">
+  <h3>Ways to Protect Forests and Wildlife</h3>
+  <ul>
+   <li>Plant and protect native trees.</li>
+   <li>Prevent illegal hunting and wildlife trade.</li>
+   <li>Protect forests and natural habitats.</li>
+   <li>Reduce forest fires and habitat destruction.</li>
+   <li>Support biodiversity conservation programmes.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- WASTE MANAGEMENT -->
+
+<section id="waste">
+ <h2 class="section-title">♻️ Waste Management & 5R</h2>
+ <p class="section-sub">
+  Proper waste management helps reduce pollution,
+  save resources and keep our surroundings clean.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">♻️</div>
+   <h3>Reduce</h3>
+   <p>Use fewer disposable products and avoid unnecessary packaging.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🔁</div>
+   <h3>Reuse</h3>
+   <p>Use bags, bottles, containers and other items again whenever possible.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🏭</div>
+   <h3>Recycle</h3>
+   <p>Separate suitable materials such as paper, metal, glass and some plastics for recycling.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🛠️</div>
+   <h3>Repair</h3>
+   <p>Repair useful items instead of replacing them unnecessarily.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🚫</div>
+   <h3>Refuse</h3>
+   <p>Say no to unnecessary single-use products and excess packaging.</p>
+  </div>
+ </div>
+
+ <div class="feature">
+  <h3>Types of Waste</h3>
+  <div class="info-list">
+   <div class="info"><strong>🍌 Biodegradable Waste</strong>Food scraps, leaves and other materials that microorganisms can break down.</div>
+   <div class="info"><strong>🥫 Recyclable Waste</strong>Suitable paper, glass, metals and certain plastics.</div>
+   <div class="info"><strong>🔋 E-Waste</strong>Discarded electronic items such as phones, computers and batteries. Use authorised collection centres.</div>
+   <div class="info"><strong>☣️ Hazardous Waste</strong>Waste that may harm people or the environment and needs special handling.</div>
+  </div>
+ </div>
+</section>
+
+<!-- WATER CONSERVATION -->
+
+<section id="water">
+ <h2 class="section-title">💧 Water Conservation</h2>
+ <p class="section-sub">
+  Water conservation means using water carefully and
+  protecting water resources for present and future generations.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🚰</div>
+   <h3>Save Water</h3>
+   <p>Turn off taps when not needed and repair leaking taps and pipes.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌧️</div>
+   <h3>Rainwater Harvesting</h3>
+   <p>
+    Collect and store rainwater or direct it into suitable
+    recharge structures to help replenish groundwater.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌾</div>
+   <h3>Smart Irrigation</h3>
+   <p>
+    Drip irrigation and efficient watering methods can
+    reduce water loss in agriculture.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+
+<section id="solutions">
+ <h2 class="section-title">🌱 Sustainable Living</h2>
+ <p class="section-sub">
+  Sustainable living means making choices that meet
+  today's needs while protecting resources and opportunities
+  for future generations.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🚲</div>
+   <h3>Green Transport</h3>
+   <p>Walk, cycle, carpool or use public transport when practical.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">💡</div>
+   <h3>Save Electricity</h3>
+   <p>Switch off unused lights and choose energy-efficient appliances.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🥗</div>
+   <h3>Responsible Consumption</h3>
+   <p>Choose durable products, reduce food waste and buy only what is needed.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌻</div>
+   <h3>Plant Trees</h3>
+   <p>Grow suitable native plants and care for them over time.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🛍️</div>
+   <h3>Eco-Friendly Choices</h3>
+   <p>Carry reusable bags and bottles instead of disposable alternatives.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">📚</div>
+   <h3>Environmental Education</h3>
+   <p>Learn about nature, share awareness and take part in community activities.</p>
+  </div>
+ </div>
+</section>
+
+<!-- INDIA -->
+
+<section id="india">
+ <h2 class="section-title">🇮🇳 Environment & India</h2>
+ <p class="section-sub">
+  India has diverse ecosystems, wildlife, rivers,
+  forests, mountains, grasslands and coastal regions.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🐅</div>
+   <h3>Project Tiger</h3>
+   <p>
+    Launched in 1973, Project Tiger aims to protect
+    tigers and conserve their habitats in India.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🐘</div>
+   <h3>Project Elephant</h3>
+   <p>
+    Launched in 1992, this programme supports elephant
+    conservation, habitat protection and the reduction
+    of human-elephant conflict.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌳</div>
+   <h3>Chipko Movement</h3>
+   <p>
+    A well-known forest conservation movement in India
+    in which people embraced trees to resist their cutting.
+   </p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌊</div>
+   <h3>Namami Gange</h3>
+   <p>
+    An initiative focused on the conservation and
+    rejuvenation of the River Ganga.
+   </p>
+  </div>
+ </div>
+
+ <div class="feature">
+  <h3>Important Environmental Days</h3>
+  <div class="table-wrap">
+   <table>
+    <tr><th>Date</th><th>Environmental Day</th></tr>
+    <tr><td>22 March</td><td>World Water Day</td></tr>
+    <tr><td>22 April</td><td>Earth Day</td></tr>
+    <tr><td>5 June</td><td>World Environment Day</td></tr>
+    <tr><td>16 September</td><td>World Ozone Day</td></tr>
+    <tr><td>2 February</td><td>World Wetlands Day</td></tr>
+    <tr><td>21 March</td><td>International Day of Forests</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+ <h2 class="section-title">🧠 Eco Knowledge Quiz</h2>
+ <p class="section-sub">
+  Test your environmental knowledge and check your score!
+ </p>
+
+ <div class="quiz-box">
+  <h3 id="question">1. Which gas do plants absorb during photosynthesis?</h3>
+  <div id="options">
+   <label class="quiz-option"><input type="radio" name="answer" value="0"> Oxygen</label>
+   <label class="quiz-option"><input type="radio" name="answer" value="1"> Carbon dioxide</label>
+   <label class="quiz-option"><input type="radio" name="answer" value="2"> Nitrogen</label>
+   <label class="quiz-option"><input type="radio" name="answer" value="3"> Hydrogen</label>
+  </div>
+  <button class="quiz-btn" onclick="checkAnswer()">Check Answer</button>
+  <button class="quiz-btn" onclick="nextQuestion()">Next Question ➜</button>
+  <p id="quizResult"></p>
+  <p id="score" style="margin-top:15px;color:#aabbe9">Score: 0 / 10</p>
+ </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section>
+ <div class="quote">
+  🌍 "The Earth is our home. Protecting nature
+  means protecting our future." 🌱
+ </div>
+</section>
+
+<footer>
+ <h2 class="logo">🌍 LIFEWISE ECO WORLD</h2>
+ <p>Learn Today • Protect Tomorrow</p>
+ <p>Created By: <strong>Riyanshu Kumar</strong></p>
+ <p>Smart Technology, Better Future!</p>
+ <p>© 2026 LIFEWISE. All Rights Reserved.</p>
+ <p><a href="index.html" style="color:#53dfff">← Back to Home</a></p>
+</footer>
+
+<button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const questions = [
+ {
+  q:"Which gas do plants absorb during photosynthesis?",
+  a:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],
+  correct:1,
+  explain:"Plants use carbon dioxide, water and sunlight to make food."
+ },
+ {
+  q:"Which of these is a renewable energy source?",
+  a:["Coal","Petroleum","Solar energy","Natural gas"],
+  correct:2,
+  explain:"Solar energy comes from sunlight and is renewable."
+ },
+ {
+  q:"When is World Environment Day celebrated?",
+  a:["5 June","22 April","22 March","16 September"],
+  correct:0,
+  explain:"World Environment Day is observed on 5 June."
+ },
+ {
+  q:"Which organisms break down dead organic matter?",
+  a:["Producers","Decomposers","Herbivores","Carnivores"],
+  correct:1,
+  explain:"Bacteria and fungi are important decomposers."
+ },
+ {
+  q:"What does biodiversity mean?",
+  a:["Only forests","Only animals","Variety of life","Only water"],
+  correct:2,
+  explain:"Biodiversity includes the variety of life on Earth."
+ },
+ {
+  q:"Which is an example of biodegradable waste?",
+  a:["Plastic bottle","Glass","Vegetable peels","Metal can"],
+  correct:2,
+  explain:"Vegetable peels can be broken down by microorganisms."
+ },
+ {
+  q:"What is rainwater harvesting?",
+  a:["Wasting rainwater","Collecting rainwater","Polluting rivers","Heating water"],
+  correct:1,
+  explain:"It means collecting and storing rainwater or helping recharge groundwater."
+ },
+ {
+  q:"Which gas is a major contributor to human-caused global warming?",
+  a:["Carbon dioxide","Helium","Neon","Argon"],
+  correct:0,
+  explain:"Carbon dioxide from fossil fuel use is a major greenhouse gas."
+ },
+ {
+  q:"Which movement is associated with forest conservation in India?",
+  a:["Green Revolution","Chipko Movement","White Revolution","Digital Movement"],
+  correct:1,
+  explain:"The Chipko Movement is associated with protecting trees and forests."
+ },
+ {
+  q:"Which action helps reduce waste?",
+  a:["Use once and throw","Burn all waste","Reuse useful items","Throw waste into rivers"],
+  correct:2,
+  explain:"Reusing items helps reduce waste and conserve resources."
+ }
+];
+
+let current=0;
+let points=0;
+let answered=false;
+
+function loadQuestion(){
+ const q=questions[current];
+ document.getElementById("question").textContent=
+ "Question "+(current+1)+"/10: "+q.q;
+
+ document.getElementById("options").innerHTML=
+ q.a.map((option,i)=>`
+ <label class="quiz-option">
+ <input type="radio" name="answer" value="${i}">
+ ${option}
+ </label>`).join("");
+
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("score").textContent=
+ "Score: "+points+" / 10";
+ answered=false;
+}
+
+function checkAnswer(){
+ if(answered){
+  document.getElementById("quizResult").textContent=
+  "You have already answered this question. Click Next Question.";
+  return;
+ }
+
+ const selected=document.querySelector(
+ 'input[name="answer"]:checked'
+ );
+
+ if(!selected){
+  document.getElementById("quizResult").textContent=
+  "Please select an answer first!";
+  return;
+ }
+
+ const q=questions[current];
+ const result=document.getElementById("quizResult");
+
+ if(Number(selected.value)===q.correct){
+  points++;
+  result.textContent="✅ Correct! "+q.explain;
+ }else{
+  result.textContent="❌ Incorrect. Correct answer: "+
+  q.a[q.correct]+". "+q.explain;
+ }
+
+ answered=true;
+ document.getElementById("score").textContent=
+ "Score: "+points+" / 10";
+}
+
+function nextQuestion(){
+ if(!answered){
+  document.getElementById("quizResult").textContent=
+  "Please answer this question first!";
+  return;
+ }
+
+ if(current<questions.length-1){
+  current++;
+  loadQuestion();
+ }else{
+  document.getElementById("question").textContent=
+  "🎉 Quiz Completed!";
+  document.getElementById("options").innerHTML="";
+  document.getElementById("quizResult").textContent=
+  "Your Final Score: "+points+" / 10. "+
+  (points>=8?"Excellent work! 🌟":
+   points>=5?"Good effort! Keep learning! 🌱":
+   "Keep practising and learn more about nature! 🌍");
+  document.getElementById("score").textContent=
+  "Final Score: "+points+" / 10";
+ }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

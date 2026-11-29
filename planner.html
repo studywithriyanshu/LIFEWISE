@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEWISE Online Planner</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#080d27,#211044,#071d3b);color:white;min-height:100vh}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:#10132df0;border-bottom:1px solid #765cff}
+.logo{font-size:27px;font-weight:bold;color:#8eeaff;text-shadow:0 0 15px #00dfff}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#00eaff}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;color:white;font-weight:bold;background:linear-gradient(135deg,#7954ff,#00bfff);box-shadow:0 5px 0 #29226c;margin-top:10px}
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+input,select{width:100%;padding:14px;margin:8px 0 15px;border:2px solid #6476bd;border-radius:11px;background:#101b3b;color:white;font-size:16px;outline:none}
+input:focus,select:focus{border-color:#00eaff;box-shadow:0 0 12px #00cfff55}
+input::placeholder{color:#aab9de}
+label{color:#c5d6ff;font-size:14px}
+.hero{text-align:center;padding:40px 15px;background:radial-gradient(circle at 20% 30%,#7545ff40,transparent 40%),radial-gradient(circle at 80% 50%,#00dfff30,transparent 40%)}
+.hero h1{font-size:clamp(32px,6vw,48px);margin:12px;background:linear-gradient(90deg,#00eaff,#b28aff,#ff72c9);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:#d5ddff;line-height:1.7}
+.creator{color:#7cecff;margin-top:15px;font-weight:bold}
+.container{width:92%;max-width:1100px;margin:25px auto 55px}
+.card,.panel{padding:23px;border-radius:20px;background:linear-gradient(145deg,#1c2850,#11152e);border:1px solid #665fff;box-shadow:0 12px 27px #0007;margin:20px 0}
+.card h2,.panel h2{color:#8deaff;margin-bottom:16px}
+.auth-card{max-width:470px;margin:25px auto;padding:28px}
+.auth-card h2{text-align:center}
+.auth-card p{text-align:center;color:#b9c9ed;line-height:1.7;margin-bottom:15px}
+.google{width:100%;background:linear-gradient(135deg,#f5f5ff,#d9e6ff);color:#17264a;box-shadow:0 5px 0 #8da1c7}
+.primary{width:100%}
+.muted{color:#aebde0;font-size:13px;line-height:1.7}
+.switch{color:#82eaff;cursor:pointer;text-decoration:underline;margin-left:5px}
+.status{padding:12px;border-radius:10px;background:#132d43;color:#a4f4dc;margin:12px 0;line-height:1.5;display:none}
+.error{background:#49223b;color:#ffd4e3}
+.hidden{display:none!important}
+.profile{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,#7954ff,#00cfff);display:grid;place-items:center;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{padding:19px;background:#202c53;border:1px solid #5265a5;border-radius:16px}
+.stat h3{color:#8eeaff;margin:9px 0}
+.stat strong{font-size:27px}
+.item{padding:16px;margin:12px 0;border-radius:14px;background:#202c53;border:1px solid #5265a5;overflow-wrap:anywhere}
+.item h3{color:#a7eaff;margin-bottom:8px}
+.item p{margin:6px 0;color:#d2def7}
+.delete{background:linear-gradient(135deg,#ff557d,#c32c75);box-shadow:0 4px 0 #74244b}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.progress-bg{height:16px;background:#080f28;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#00eaff,#8c70ff,#ff70c9);transition:.4s}
+.empty{color:#aab9de;margin:12px 0}
+footer{text-align:center;padding:28px;background:#090e25;border-top:1px solid #6355ca;color:#b9c9ed}
+footer h3{color:#8eeaff;margin-bottom:10px}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.panel,.card{padding:17px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎯 LIFEWISE</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="education.html">Education</a>
+    <a href="knowledge.html">Knowledge</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div style="font-size:55px">📅</div>
+  <h1>Smart Student Planner</h1>
+  <p>Set Goals • Plan Studies • Complete Tasks • Track Progress</p>
+  <div class="creator">Created By: Riyanshu Kumar</div>
+</section>
+
+<main class="container">
+
+<!-- AUTHENTICATION -->
+
+<section id="authSection" class="card auth-card">
+  <h2 id="authTitle">🚀 Welcome to LIFEWISE</h2>
+  <p id="authDescription">Create your account or login to access your personal online planner.</p>
+
+  <div id="nameBox" class="hidden">
+    <label>Your Name</label>
+    <input id="nameInput" type="text" placeholder="Enter your name">
+  </div>
+
+  <label>Email Address</label>
+  <input id="emailInput" type="email" placeholder="Enter your email" autocomplete="email">
+
+  <label>Password</label>
+  <input id="passwordInput" type="password" placeholder="Enter password" autocomplete="current-password">
+
+  <button id="emailButton" class="primary">Login</button>
+
+  <button id="googleButton" class="google">
+    🌐 Continue with Google
+  </button>
+
+  <div id="forgotBox">
+    <p style="margin-top:17px">
+      <span class="switch" id="forgotButton">Forgot Password?</span>
+    </p>
+  </div>
+
+  <div id="authStatus" class="status"></div>
+
+  <p style="margin-top:18px">
+    <span id="switchText">New student?</span>
+    <span class="switch" id="switchButton">Create Account</span>
+  </p>
+
+  <p class="muted" style="margin-top:15px">
+    Your planner data is connected to your own account.
+    Do not share your password with anyone.
+  </p>
+</section>
+
+<!-- ONLINE PLANNER -->
+
+<section id="plannerSection" class="hidden">
+
+  <div class="card">
+    <div class="profile">
+      <div class="avatar">👤</div>
+      <div style="flex:1">
+        <h2 id="welcomeName" style="color:#8eeaff">Welcome!</h2>
+        <p id="userEmail" class="muted"></p>
+      </div>
+      <button id="logoutButton" class="delete">Logout</button>
+    </div>
+    <div id="cloudStatus" class="status" style="display:block">
+      ☁️ Connecting to your online planner...
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="stat">🎯<h3>My Goals</h3><strong id="goalCount">0</strong></div>
+    <div class="stat">📚<h3>Total Tasks</h3><strong id="taskCount">0</strong></div>
+    <div class="stat">✅<h3>Completed</h3><strong id="doneCount">0</strong></div>
+    <div class="stat">🏆<h3>Progress</h3><strong id="percent">0%</strong></div>
+  </div>
+
+  <section class="panel">
+    <h2>🎯 My Goals</h2>
+    <label>Write your goal</label>
+    <input id="goalInput" type="text" placeholder="Example: Complete my Maths syllabus">
+    <div class="form-grid">
+      <div>
+        <label>Target Date</label>
+        <input id="goalDate" type="date">
+      </div>
+      <div>
+        <label>Category</label>
+        <select id="goalCategory">
+          <option>Study Goal</option>
+          <option>Skill Development</option>
+          <option>Personal Growth</option>
+          <option>Project Goal</option>
+        </select>
+      </div>
+    </div>
+    <button id="addGoalButton">+ Add My Goal</button>
+    <div id="goalList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>📚 My Study Timetable</h2>
+    <div class="form-grid">
+      <div>
+        <label>Subject</label>
+        <input id="subject" placeholder="Mathematics">
+      </div>
+      <div>
+        <label>Study Time</label>
+        <input id="studyTime" type="time">
+      </div>
+      <div>
+        <label>Duration (Minutes)</label>
+        <input id="duration" type="number" min="5" max="300" placeholder="45">
+      </div>
+      <div>
+        <label>Topic / Chapter</label>
+        <input id="topic" placeholder="Linear Equations">
+      </div>
+    </div>
+    <button id="addStudyButton">+ Add Study Session</button>
+    <div id="studyList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>✅ My Daily Tasks</h2>
+    <label>Task Name</label>
+    <input id="taskInput" placeholder="Complete Science Homework">
+    <label>Priority</label>
+    <select id="priority">
+      <option>Normal</option>
+      <option>Important</option>
+      <option>High Priority</option>
+    </select>
+    <button id="addTaskButton">+ Add Task</button>
+    <div id="taskList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>📊 My Progress</h2>
+    <div class="progress-bg">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <h3 id="progressText" style="color:#8eeaff">0% Completed</h3>
+    <p id="progressMessage" class="muted">Start completing your tasks!</p>
+  </section>
+
+  <section class="panel">
+    <h2>🌈 Daily Motivation</h2>
+    <h3 id="motivation" style="color:#d8a5ff">
+      Small steps every day lead to big achievements!
+    </h3>
+    <button id="motivationButton">New Motivation ✨</button>
+  </section>
+
+</section>
+</main>
+
+<footer>
+  <h3>🎯 LIFEWISE – Smart Technology, Better Future!</h3>
+  <p>Created By: Riyanshu Kumar</p>
+  <p style="margin-top:10px">© 2026 LIFEWISE</p>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+
+// 1. PASTE YOUR FIREBASE CONFIG HERE
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCz7dJS8A9UM2VU1YKjZz7zwMnZtKPJuq8",
+  authDomain: "lifewise-16f58.firebaseapp.com",
+  projectId: "lifewise-16f58",
+  storageBucket: "lifewise-16f58.firebasestorage.app",
+  messagingSenderId: "156616839364",
+  appId: "1:156616839364:web:4d6aa68a9a94a7df38b991",
+  measurementId: "G-0Q2DH27J3P"
+};
+
+// 2. INITIALIZE FIREBASE
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let currentDoc = null;
+let unsubscribe = null;
+let isSignup = false;
+
+let data = {
+  goals: [],
+  studies: [],
+  tasks: []
+};
+
+const $ = id => document.getElementById(id);
+
+function showStatus(message,isError=false){
+  const box=$("authStatus");
+  box.style.display="block";
+  box.className="status"+(isError?" error":"");
+  box.textContent=message;
+}
+
+function setCloud(message,isError=false){
+  $("cloudStatus").textContent=message;
+  $("cloudStatus").className="status"+(isError?" error":"");
+  $("cloudStatus").style.display="block";
+}
+
+function errorMessage(error){
+  const messages={
+    "auth/email-already-in-use":"This email already has an account. Please login.",
+    "auth/invalid-email":"Please enter a valid email address.",
+    "auth/weak-password":"Password must be at least 6 characters.",
+    "auth/invalid-credential":"Email or password is incorrect.",
+    "auth/user-not-found":"No account found with this email.",
+    "auth/wrong-password":"Incorrect password.",
+    "auth/popup-blocked":"Please allow sign-in popups or try again.",
+    "auth/operation-not-allowed":"Enable this login method in Firebase Authentication.",
+    "auth/unauthorized-domain":"Add this website domain in Firebase Authorized Domains."
+  };
+
+  return messages[error.code] || error.message || "Something went wrong.";
+}
+
+// 3. SWITCH LOGIN / SIGNUP
+
+function updateAuthMode(){
+  $("nameBox").classList.toggle("hidden",!isSignup);
+  $("authTitle").textContent=isSignup?"✨ Create Your Account":"🚀 Welcome to LIFEWISE";
+  $("authDescription").textContent=isSignup
+    ?"Register to create your personal online planner."
+    :"Login to access your personal online planner.";
+  $("emailButton").textContent=isSignup?"Create Account":"Login";
+  $("switchText").textContent=isSignup?"Already have an account?":"New student?";
+  $("switchButton").textContent=isSignup?"Login":"Create Account";
+  $("forgotBox").classList.toggle("hidden",isSignup);
+  $("authStatus").style.display="none";
+}
+
+$("switchButton").addEventListener("click",()=>{
+  isSignup=!isSignup;
+  updateAuthMode();
+});
+
+// 4. EMAIL SIGNUP / LOGIN
+
+$("emailButton").addEventListener("click",async()=>{
+  const email=$("emailInput").value.trim();
+  const password=$("passwordInput").value;
+  const name=$("nameInput").value.trim();
+
+  if(!email || !password){
+    showStatus("Please enter your email and password.",true);
+    return;
+  }
+
+  if(isSignup && !name){
+    showStatus("Please enter your name.",true);
+    return;
+  }
+
+  if(password.length<6){
+    showStatus("Password must contain at least 6 characters.",true);
+    return;
+  }
+
+  $("emailButton").disabled=true;
+
+  try{
+    if(isSignup){
+      const result=await auth.createUserWithEmailAndPassword(email,password);
+      await result.user.updateProfile({displayName:name});
+    }else{
+      await auth.signInWithEmailAndPassword(email,password);
+    }
+  }catch(error){
+    showStatus(errorMessage(error),true);
+  }finally{
+    $("emailButton").disabled=false;
+  }
+});
+
+// 5. GOOGLE SIGN IN
+
+$("googleButton").addEventListener("click",async()=>{
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithRedirect(provider);
+  }catch(error){
+    showStatus(errorMessage(error),true);
+  }
+});
+
+// 6. FORGOT PASSWORD
+
+$("forgotButton").addEventListener("click",async()=>{
+  const email=$("emailInput").value.trim();
+
+  if(!email){
+    showStatus("Enter your email address first.",true);
+    return;
+  }
+
+  try{
+    await auth.sendPasswordResetEmail(email);
+    showStatus("Password reset instructions have been sent if this account exists.");
+  }catch(error){
+    showStatus(errorMessage(error),true);
+  }
+});
+
+// 7. LOGOUT
+
+$("logoutButton").addEventListener("click",async()=>{
+  try{
+    if(unsubscribe)unsubscribe();
+    await auth.signOut();
+  }catch(error){
+    setCloud(errorMessage(error),true);
+  }
+});
+
+// 8. USER DATA
+
+function defaultData(){
+  return {goals:[],studies:[],tasks:[]};
+}
+
+function id(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+
+function safe(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function saveData(){
+  if(!currentDoc)return;
+
+  setCloud("☁️ Saving your planner online...");
+
+  currentDoc.set(data)
+    .then(()=>setCloud("☁️ Your planner is saved online."))
+    .catch(error=>setCloud("Save failed: "+errorMessage(error),true));
+}
+
+// 9. ADD GOAL
+
+function addGoal(){
+  const title=$("goalInput").value.trim();
+
+  if(!title){
+    alert("Please write your goal first.");
+    $("goalInput").focus();
+    return;
+  }
+
+  data.goals.push({
+    id:id(),
+    title,
+    date:$("goalDate").value,
+    category:$("goalCategory").value
+  });
+
+  $("goalInput").value="";
+  $("goalDate").value="";
+  saveData();
+  render();
+}
+
+function deleteGoal(goalId){
+  if(!confirm("Delete this goal?"))return;
+  data.goals=data.goals.filter(g=>g.id!==goalId);
+  saveData();
+  render();
+}
+
+// 10. STUDY SESSION
+
+function addStudy(){
+  const subject=$("subject").value.trim();
+  const time=$("studyTime").value;
+  const duration=Number($("duration").value);
+  const topic=$("topic").value.trim();
+
+  if(!subject || !time || !topic ||
+     !Number.isInteger(duration) || duration<5 || duration>300){
+    alert("Please fill all fields. Duration must be 5 to 300 minutes.");
+    return;
+  }
+
+  data.studies.push({id:id(),subject,time,duration,topic});
+
+  ["subject","studyTime","duration","topic"]
+    .forEach(key=>$(key).value="");
+
+  saveData();
+  render();
+}
+
+function deleteStudy(studyId){
+  data.studies=data.studies.filter(s=>s.id!==studyId);
+  saveData();
+  render();
+}
+
+// 11. DAILY TASKS
+
+function addTask(){
+  const title=$("taskInput").value.trim();
+
+  if(!title){
+    alert("Please write a task first.");
+    $("taskInput").focus();
+    return;
+  }
+
+  data.tasks.push({
+    id:id(),
+    title,
+    priority:$("priority").value,
+    done:false
+  });
+
+  $("taskInput").value="";
+  saveData();
+  render();
+}
+
+function toggleTask(taskId){
+  const task=data.tasks.find(t=>t.id===taskId);
+  if(task)task.done=!task.done;
+  saveData();
+  render();
+}
+
+function deleteTask(taskId){
+  data.tasks=data.tasks.filter(t=>t.id!==taskId);
+  saveData();
+  render();
+}
+
+// 12. RENDER PLANNER
+
+function render(){
+  $("goalList").innerHTML=data.goals.length
+    ?data.goals.map(g=>`
+      <div class="item">
+        <h3>🎯 ${safe(g.title)}</h3>
+        <p>Category: ${safe(g.category)}</p>
+        <p>Target: ${g.date?safe(g.date):"Not set"}</p>
+        <button class="delete" onclick="deleteGoal('${g.id}')">Delete</button>
+      </div>
+    `).join("")
+    :'<p class="empty">Your goals will appear here.</p>';
+
+  const sorted=[...data.studies].sort((a,b)=>a.time.localeCompare(b.time));
+
+  $("studyList").innerHTML=sorted.length
+    ?sorted.map(s=>`
+      <div class="item">
+        <h3>⏰ ${safe(s.time)} — ${safe(s.subject)}</h3>
+        <p>Topic: ${safe(s.topic)}</p>
+        <p>Duration: ${s.duration} minutes</p>
+        <button class="delete" onclick="deleteStudy('${s.id}')">Delete</button>
+      </div>
+    `).join("")
+    :'<p class="empty">Your study sessions will appear here.</p>';
+
+  $("taskList").innerHTML=data.tasks.length
+    ?data.tasks.map(t=>`
+      <div class="item">
+        <div style="display:flex;gap:10px;align-items:center">
+          <input type="checkbox" style="width:22px;flex-shrink:0"
+            ${t.done?"checked":""}
+            onchange="toggleTask('${t.id}')">
+          <div style="flex:1">
+            <h3 style="${t.done?"text-decoration:line-through;opacity:.6":""}">
+              ${safe(t.title)}
+            </h3>
+            <p>Priority: ${safe(t.priority)}</p>
+          </div>
+          <button class="delete" onclick="deleteTask('${t.id}')">Delete</button>
+        </div>
+      </div>
+    `).join("")
+    :'<p class="empty">No tasks added yet.</p>';
+
+  const total=data.tasks.length;
+  const done=data.tasks.filter(t=>t.done).length;
+  const percent=total?Math.round(done/total*100):0;
+
+  $("goalCount").textContent=data.goals.length;
+  $("taskCount").textContent=total;
+  $("doneCount").textContent=done;
+  $("percent").textContent=percent+"%";
+  $("progressBar").style.width=percent+"%";
+  $("progressText").textContent=percent+"% Completed";
+
+  $("progressMessage").textContent=
+    percent===100 && total>0
+    ?"🏆 Excellent! You completed all your tasks!"
+    :percent>=50
+    ?"🌟 Great progress! Keep going!"
+    :"💪 Every small step takes you closer to your goal.";
+}
+
+// 13. MOTIVATION
+
+const quotes=[
+  "Small steps every day lead to big achievements! 🌟",
+  "Believe in yourself. Keep learning! 💙",
+  "Your effort today builds your future! 🚀",
+  "Progress matters more than perfection! 🌈",
+  "Stay curious and keep moving forward! 📚"
+];
+
+$("motivationButton").addEventListener("click",()=>{
+  $("motivation").textContent=quotes[Math.floor(Math.random()*quotes.length)];
+});
+
+// 14. BUTTONS
+
+$("addGoalButton").addEventListener("click",addGoal);
+$("addStudyButton").addEventListener("click",addStudy);
+$("addTaskButton").addEventListener("click",addTask);
+
+$("goalInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")addGoal();
+});
+
+$("taskInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")addTask();
+});
+
+// 15. AUTH STATE + CLOUD SYNC
+
+auth.onAuthStateChanged(async user=>{
+  if(unsubscribe){
+    unsubscribe();
+    unsubscribe=null;
+  }
+
+  currentUser=user;
+  currentDoc=null;
+
+  if(!user){
+    $("authSection").classList.remove("hidden");
+    $("plannerSection").classList.add("hidden");
+    $("passwordInput").value="";
+    return;
+  }
+
+  $("authSection").classList.add("hidden");
+  $("plannerSection").classList.remove("hidden");
+
+  $("welcomeName").textContent="Welcome, "+(user.displayName||"Student")+"! 🌟";
+  $("userEmail").textContent=user.email||"Google Account";
+
+  currentDoc=db.collection("users")
+    .doc(user.uid)
+    .collection("planner")
+    .doc("main");
+
+  setCloud("☁️ Connecting to your online planner...");
+
+  unsubscribe=currentDoc.onSnapshot(snapshot=>{
+    if(!snapshot.exists){
+      currentDoc.set(defaultData())
+        .then(()=>setCloud("☁️ Online planner created successfully."))
+        .catch(error=>setCloud(errorMessage(error),true));
+      return;
+    }
+
+    const saved=snapshot.data();
+
+    data={
+      goals:Array.isArray(saved.goals)?saved.goals:[],
+      studies:Array.isArray(saved.studies)?saved.studies:[],
+      tasks:Array.isArray(saved.tasks)?saved.tasks:[]
+    };
+
+    render();
+    setCloud("☁️ Online sync active — Your data is saved.");
+  },error=>{
+    setCloud("Database error: "+errorMessage(error),true);
+  });
+});
+
+auth.getRedirectResult().catch(error=>{
+  showStatus(errorMessage(error),true);
+});
+
+</script>
+</body>
+</html>

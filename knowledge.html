@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEWISE | Knowledge Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#080d27,#171044,#071c38);
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    background:#10132de8;
+    border-bottom:1px solid #655cff;
+    box-shadow:0 5px 25px #5d3cff35;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:bold;
+    color:#8eeaff;
+    text-shadow:0 0 15px #00cfff;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:8px;
+    font-weight:bold;
+}
+
+nav a:hover{color:#65eaff;}
+
+.hero{
+    text-align:center;
+    padding:65px 20px 35px;
+}
+
+.hero h1{
+    font-size:clamp(35px,6vw,55px);
+    background:linear-gradient(90deg,#00eaff,#b18aff,#ff71cf);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#d0d9ff;
+    max-width:750px;
+    margin:auto;
+    line-height:1.8;
+}
+
+.hero-icon{
+    font-size:65px;
+    margin-bottom:15px;
+    filter:drop-shadow(0 0 18px #00d9ff);
+}
+
+.creator{
+    margin-top:20px;
+    color:#70eaff;
+    font-weight:bold;
+}
+
+.search-area{
+    max-width:650px;
+    margin:25px auto;
+    padding:0 18px;
+    display:flex;
+    gap:10px;
+}
+
+.search-area input{
+    flex:1;
+    min-width:0;
+    padding:16px;
+    border-radius:15px;
+    border:1px solid #6c75ff;
+    background:#111b3c;
+    color:white;
+    outline:none;
+    box-shadow:0 0 15px #524bff35;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    border-radius:12px;
+    padding:13px 20px;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(135deg,#7655ff,#00bfff);
+    box-shadow:0 6px 0 #29236d,0 10px 22px #5555ff45;
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    filter:brightness(1.2);
+}
+
+button:active{transform:translateY(2px);}
+
+.section-title{
+    text-align:center;
+    margin:45px 15px 25px;
+    font-size:30px;
+    color:#8eeaff;
+}
+
+.categories{
+    width:90%;
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+}
+
+.card{
+    padding:25px;
+    border-radius:22px;
+    background:linear-gradient(145deg,#1d2853,#11152f);
+    border:1px solid #6268ff;
+    box-shadow:0 12px 25px #0007, inset 0 1px 12px #8a78ff20;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px #6555ff55;
+    border-color:#00eaff;
+}
+
+.card .emoji{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#8eeaff;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#d1d8f5;
+    line-height:1.65;
+    font-size:14px;
+}
+
+.card button{
+    margin-top:18px;
+    width:100%;
+}
+
+.content{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.info-box{
+    display:none;
+    padding:28px;
+    border-radius:20px;
+    background:#141d40;
+    border:1px solid #00d9ff;
+    box-shadow:0 0 25px #00cfff30;
+    line-height:1.8;
+}
+
+.info-box h2{color:#80eaff;margin-bottom:15px;}
+.info-box h3{color:#d59bff;margin:15px 0 7px;}
+.info-box p{color:#e0e7ff;}
+.info-box ul{padding-left:22px;color:#e0e7ff;}
+
+.quiz{
+    width:90%;
+    max-width:750px;
+    margin:30px auto 60px;
+    padding:28px;
+    background:linear-gradient(145deg,#24265b,#111831);
+    border:1px solid #9c75ff;
+    border-radius:23px;
+    box-shadow:0 12px 30px #0008;
+}
+
+.quiz h2{
+    color:#8eeaff;
+    margin-bottom:20px;
+}
+
+#question{
+    font-size:18px;
+    margin-bottom:18px;
+    line-height:1.5;
+}
+
+.option{
+    display:block;
+    width:100%;
+    margin:12px 0;
+    text-align:left;
+    background:#26345c;
+    box-shadow:none;
+    border:1px solid #5364a0;
+}
+
+#quizMessage{
+    margin-top:15px;
+    color:#8effc5;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:28px;
+    background:#0b1027;
+    color:#aebce7;
+    border-top:1px solid #5144b5;
+}
+
+@media(max-width:600px){
+    header{justify-content:center;text-align:center;}
+    nav{display:flex;justify-content:center;flex-wrap:wrap;}
+    .search-area{flex-direction:column;}
+    .hero{padding-top:45px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌐 LIFEWISE</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="education.html">Education</a>
+        <a href="language.html">Languages</a>
+        <a href="calculator.html">Calculator</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-icon">🧠</div>
+    <h1>Knowledge Universe</h1>
+    <p>
+        Welcome to the LIFEWISE Knowledge Hub!
+        Knowledge helps us understand the world, make better decisions,
+        solve problems and discover new possibilities.
+        Explore science, technology, history, nature and many more subjects.
+    </p>
+    <div class="creator">Created By: Riyanshu Kumar</div>
+</section>
+
+<div class="search-area">
+    <input type="text" id="searchInput"
+    placeholder="🔍 Search knowledge topics..."
+    oninput="searchTopics()">
+    <button onclick="searchTopics()">Search</button>
+</div>
+
+<h2 class="section-title">✨ Explore Knowledge Categories</h2>
+
+<section class="categories" id="categoryGrid">
+
+    <div class="card" data-search="general knowledge india world geography">
+        <div class="emoji">🌍</div>
+        <h3>General Knowledge</h3>
+        <p>Learn about India, countries, capitals, oceans, famous personalities and important world facts.</p>
+        <button onclick="showTopic('gk')">Explore GK</button>
+    </div>
+
+    <div class="card" data-search="science physics chemistry biology">
+        <div class="emoji">🔬</div>
+        <h3>Science World</h3>
+        <p>Understand physics, chemistry, biology, scientific discoveries and how things work.</p>
+        <button onclick="showTopic('science')">Explore Science</button>
+    </div>
+
+    <div class="card" data-search="space planets solar system universe">
+        <div class="emoji">🚀</div>
+        <h3>Space & Universe</h3>
+        <p>Discover planets, stars, galaxies, the Moon, satellites and space exploration.</p>
+        <button onclick="showTopic('space')">Explore Space</button>
+    </div>
+
+    <div class="card" data-search="environment nature climate pollution">
+        <div class="emoji">🌿</div>
+        <h3>Environment</h3>
+        <p>Learn about ecosystems, biodiversity, climate change, pollution and conservation.</p>
+        <button onclick="showTopic('environment')">Explore Nature</button>
+    </div>
+
+    <div class="card" data-search="computer technology internet coding ai">
+        <div class="emoji">💻</div>
+        <h3>Technology</h3>
+        <p>Understand computers, the internet, coding, artificial intelligence and digital safety.</p>
+        <button onclick="showTopic('technology')">Explore Tech</button>
+    </div>
+
+    <div class="card" data-search="history civilization ancient india">
+        <div class="emoji">🏛️</div>
+        <h3>History & Culture</h3>
+        <p>Explore ancient civilizations, Indian history, monuments, traditions and culture.</p>
+        <button onclick="showTopic('history')">Explore History</button>
+    </div>
+
+    <div class="card" data-search="human body health organs biology">
+        <div class="emoji">🫀</div>
+        <h3>Human Body</h3>
+        <p>Learn about body systems, organs, the brain, heart, digestion and basic health science.</p>
+        <button onclick="showTopic('body')">Explore Body</button>
+    </div>
+
+    <div class="card" data-search="amazing facts interesting discoveries">
+        <div class="emoji">💡</div>
+        <h3>Amazing Facts</h3>
+        <p>Discover interesting facts that make you curious and encourage you to ask questions.</p>
+        <button onclick="showTopic('facts')">Explore Facts</button>
+    </div>
+
+</section>
+
+<div class="content">
+    <div class="info-box" id="infoBox"></div>
+</div>
+
+<h2 class="section-title">🏆 Test Your Knowledge</h2>
+
+<div class="quiz">
+    <h2>🧠 Knowledge Challenge</h2>
+    <p id="question"></p>
+    <div id="options"></div>
+    <p id="quizMessage"></p>
+    <p id="score" style="margin:15px 0;color:#8eeaff;">Score: 0</p>
+    <button onclick="nextQuestion()">Next Question ➜</button>
+    <button onclick="restartQuiz()" style="margin-left:8px;">Restart ↻</button>
+</div>
+
+<footer>
+    <h3 style="color:#8eeaff;">LIFEWISE – Smart Technology, Better Future!</h3>
+    <p style="margin-top:10px;">Created By: Riyanshu Kumar</p>
+    <p style="margin-top:8px;">Keep Learning • Keep Exploring • Keep Growing</p>
+    <p style="margin-top:12px;">© 2026 LIFEWISE</p>
+</footer>
+
+<script>
+const topics = {
+gk:{
+title:"🌍 General Knowledge",
+intro:"General Knowledge (GK) means information about the world around us. It helps us understand people, places, events and important facts.",
+sections:[
+["Why is GK important?","GK improves awareness, communication, curiosity and our understanding of society. It is useful in school, discussions and everyday life."],
+["India at a glance","India is a country in South Asia. New Delhi is its capital. India has many languages, cultures, landscapes and traditions."],
+["Our planet","Earth is the third planet from the Sun. It has land, oceans and an atmosphere that supports life."]
+]},
+science:{
+title:"🔬 Science World",
+intro:"Science is the systematic study of the natural world through observation, experiments and evidence.",
+sections:[
+["Physics","Physics studies matter, energy, motion, forces, light, sound and electricity."],
+["Chemistry","Chemistry studies substances, their properties, composition and how they change."],
+["Biology","Biology is the study of living organisms, including plants, animals and microorganisms."],
+["Scientific method","Scientists ask questions, form hypotheses, test ideas through investigations and study the results."]
+]},
+space:{
+title:"🚀 Space & Universe",
+intro:"Space is the vast region beyond Earth's atmosphere. It contains stars, planets, moons, galaxies and many other objects.",
+sections:[
+["Solar System","Our Solar System has the Sun at its centre and eight planets orbiting it."],
+["The Sun","The Sun is a star. It provides most of the light and heat that make life on Earth possible."],
+["The Moon","The Moon is Earth's natural satellite. It reflects sunlight and takes about 27.3 days to orbit Earth."],
+["Galaxy","A galaxy is a huge collection of stars, gas, dust and dark matter held together by gravity."]
+]},
+environment:{
+title:"🌿 Environment",
+intro:"The environment includes living and non-living things around us, such as air, water, soil, plants and animals.",
+sections:[
+["Ecosystem","An ecosystem is a community of living organisms interacting with each other and their physical surroundings."],
+["Biodiversity","Biodiversity means the variety of life found on Earth, including different species and ecosystems."],
+["Pollution","Pollution is the introduction of harmful substances or energy into the environment."],
+["Conservation","We can protect nature by saving water, reducing waste, planting trees and protecting wildlife."]
+]},
+technology:{
+title:"💻 Technology",
+intro:"Technology is the practical use of scientific knowledge to create tools, systems and solutions to problems.",
+sections:[
+["Computer","A computer is an electronic device that accepts data, processes it and produces information."],
+["Internet","The internet is a global network that connects computers and other devices to share information."],
+["Artificial Intelligence","AI is a field of computing that develops systems able to perform tasks such as recognizing patterns and understanding language."],
+["Coding","Coding means writing instructions that tell a computer how to perform a task."]
+]},
+history:{
+title:"🏛️ History & Culture",
+intro:"History is the study of the past. It helps us understand how societies, cultures and civilizations developed.",
+sections:[
+["Ancient Civilizations","Ancient civilizations developed organized communities, farming, trade, writing and architecture."],
+["Indian Heritage","India has a rich heritage of languages, literature, art, architecture, science and traditions."],
+["Historical Sources","Historians study inscriptions, coins, monuments, manuscripts and other evidence to understand the past."]
+]},
+body:{
+title:"🫀 Human Body",
+intro:"The human body is made up of many organs and systems that work together to keep us alive and active.",
+sections:[
+["Heart","The heart is a muscular organ that pumps blood throughout the body."],
+["Brain","The brain is the main control centre of the nervous system. It helps us think, learn, remember and coordinate actions."],
+["Lungs","The lungs help us breathe by taking oxygen into the body and removing carbon dioxide."],
+["Digestive System","The digestive system breaks down food so the body can absorb nutrients."]
+]},
+facts:{
+title:"💡 Amazing Facts",
+intro:"Interesting facts help us develop curiosity and discover how wonderful the natural world can be.",
+sections:[
+["Octopus","An octopus has three hearts and blue blood."],
+["Lightning","Lightning is an electrical discharge in the atmosphere."],
+["Trees","Trees absorb carbon dioxide and release oxygen during photosynthesis."],
+["Antarctica","Antarctica is the coldest, driest and windiest continent."]
+]}
+};
+
+function showTopic(key){
+    const topic=topics[key];
+    const box=document.getElementById("infoBox");
+    box.style.display="block";
+
+    let html=`<h2>${topic.title}</h2><p>${topic.intro}</p>`;
+
+    topic.sections.forEach(section=>{
+        html+=`<h3>${section[0]}</h3><p>${section[1]}</p>`;
+    });
+
+    box.innerHTML=html;
+    box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function searchTopics(){
+    const value=document.getElementById("searchInput").value.toLowerCase().trim();
+    const cards=document.querySelectorAll(".card");
+    let count=0;
+
+    cards.forEach(card=>{
+        const match=card.innerText.toLowerCase().includes(value) ||
+        card.dataset.search.includes(value);
+        card.style.display=match?"block":"none";
+        if(match) count++;
+    });
+
+    if(value && count===0){
+        document.getElementById("infoBox").style.display="block";
+        document.getElementById("infoBox").innerHTML=
+        "<h2>No topic found</h2><p>Try searching Science, Space, History, Computer, Environment or General Knowledge.</p>";
+    }
+}
+
+const questions=[
+{q:"Which planet is known as the Red Planet?",o:["Earth","Mars","Venus","Jupiter"],a:1},
+{q:"What is the chemical formula of water?",o:["CO2","O2","H2O","NaCl"],a:2},
+{q:"Which is the largest ocean on Earth?",o:["Indian","Atlantic","Arctic","Pacific"],a:3},
+{q:"Which organ pumps blood in the human body?",o:["Brain","Heart","Lungs","Kidney"],a:1},
+{q:"How many planets are in our Solar System?",o:["7","8","9","10"],a:1},
+{q:"Which gas do plants absorb during photosynthesis?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},
+{q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Unit","Control Program Utility","Central Power User"],a:0},
+{q:"Which is the largest continent?",o:["Africa","Asia","Europe","Australia"],a:1},
+{q:"What is the study of living organisms called?",o:["Physics","Geology","Biology","Astronomy"],a:2},
+{q:"Which star is closest to Earth?",o:["Sirius","Polaris","The Sun","Vega"],a:2}
+];
+
+let current=0;
+let points=0;
+let answered=false;
+
+function renderQuestion(){
+    answered=false;
+    const q=questions[current];
+    document.getElementById("question").innerText=
+    `Question ${current+1} of ${questions.length}: ${q.q}`;
+    document.getElementById("quizMessage").innerText="";
+    const options=document.getElementById("options");
+    options.innerHTML="";
+
+    q.o.forEach((option,index)=>{
+        const btn=document.createElement("button");
+        btn.className="option";
+        btn.innerText=String.fromCharCode(65+index)+". "+option;
+        btn.onclick=()=>checkAnswer(index,btn);
+        options.appendChild(btn);
+    });
+
+    document.getElementById("score").innerText="Score: "+points;
+}
+
+function checkAnswer(index,button){
+    if(answered)return;
+    answered=true;
+    const correct=questions[current].a;
+    if(index===correct){
+        points++;
+        document.getElementById("quizMessage").innerText="🎉 Correct! Well done.";
+    }else{
+        document.getElementById("quizMessage").innerText=
+        "Not quite! Correct answer: "+questions[current].o[correct];
+    }
+    document.querySelectorAll(".option").forEach((btn,i)=>{
+        btn.disabled=true;
+        if(i===correct)btn.style.border="2px solid #35f5a1";
+    });
+    document.getElementById("score").innerText="Score: "+points;
+}
+
+function nextQuestion(){
+    if(current===questions.length-1){
+        document.getElementById("question").innerText=
+        "🏆 Quiz completed! Your final score is "+points+" / "+questions.length;
+        document.getElementById("options").innerHTML="";
+        document.getElementById("quizMessage").innerText=
+        "Great effort! Press Restart to play again.";
+        return;
+    }
+    current++;
+    renderQuestion();
+}
+
+function restartQuiz(){
+    current=0;
+    points=0;
+    renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>

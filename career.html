@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEWISE - Career Guide</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#07091f;
+  color:white;
+}
+
+header{
+  padding:20px 5%;
+  background:#10102e;
+  border-bottom:2px solid #934cff;
+  box-shadow:0 0 20px #702bff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.logo{
+  font-size:30px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#bd8cff,#00eaff);
+  color:transparent;
+  background-clip:text;
+}
+
+nav{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  padding:10px 15px;
+  border-radius:20px;
+}
+
+nav a:hover{
+  background:#703cff;
+  box-shadow:0 0 12px #914cff;
+}
+
+.hero{
+  padding:65px 20px;
+  text-align:center;
+  background:
+    radial-gradient(circle at 20%,#4b148c,transparent 40%),
+    radial-gradient(circle at 80%,#004d91,transparent 40%);
+}
+
+.hero h1{
+  font-size:clamp(38px,6vw,60px);
+  background:linear-gradient(90deg,#ff58d5,#4deaff,#a68aff);
+  color:transparent;
+  background-clip:text;
+}
+
+.hero p{
+  color:#d5ddff;
+  font-size:18px;
+  margin:15px auto;
+  line-height:1.6;
+  max-width:750px;
+}
+
+.container{
+  padding:35px 5%;
+}
+
+.heading{
+  text-align:center;
+  color:#50eaff;
+  font-size:30px;
+  margin-bottom:25px;
+}
+
+.search{
+  max-width:600px;
+  margin:25px auto;
+  display:flex;
+  gap:10px;
+}
+
+.search input{
+  flex:1;
+  min-width:0;
+  padding:15px;
+  border-radius:25px;
+  border:1px solid #7654ff;
+  background:#15183d;
+  color:white;
+  outline:none;
+}
+
+.search button{
+  border:0;
+  padding:12px 22px;
+  border-radius:25px;
+  color:white;
+  background:linear-gradient(120deg,#823cff,#00aaff);
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+
+.card{
+  padding:25px;
+  border:1px solid var(--glow);
+  border-radius:20px;
+  background:linear-gradient(145deg,var(--bg1),#10142d);
+  box-shadow:0 0 15px var(--glow);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 0 25px var(--glow);
+}
+
+.card .icon{
+  font-size:42px;
+}
+
+.card h3{
+  color:var(--glow);
+  margin:12px 0;
+}
+
+.card p{
+  color:#d7dcf7;
+  line-height:1.6;
+  font-size:14px;
+}
+
+.card ul{
+  margin:12px 0 0 18px;
+  color:#d7dcf7;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.purple{--glow:#bd70ff;--bg1:#30105b}
+.blue{--glow:#38cfff;--bg1:#073e68}
+.green{--glow:#53ffad;--bg1:#064c37}
+.pink{--glow:#ff62d5;--bg1:#590b50}
+.orange{--glow:#ffae50;--bg1:#61300b}
+.cyan{--glow:#36f4e8;--bg1:#064e55}
+
+.info{
+  margin-top:30px;
+  padding:25px;
+  background:#111637;
+  border:1px solid #7654ff;
+  border-radius:18px;
+  line-height:1.8;
+}
+
+.info h3{
+  color:#50eaff;
+  margin-bottom:10px;
+}
+
+footer{
+  padding:25px;
+  text-align:center;
+  background:#08091b;
+  border-top:2px solid #874cff;
+  color:#c9d5ff;
+  line-height:2;
+}
+
+footer a{color:#48eaff;text-decoration:none}
+
+@media(max-width:600px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  .search{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ LIFEWISE</div>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="education.html">📚 Education</a>
+    <a href="eco.html">🌱 Eco</a>
+    <a href="career.html">🎯 Career</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>🎯 CAREER GUIDE</h1>
+  <h2>Discover Your Future!</h2>
+
+  <p>
+    Explore different career opportunities, understand useful skills,
+    discover courses and take your first step towards your dream career.
+  </p>
+</section>
+
+<section class="container">
+
+  <h2 class="heading">🚀 Explore Career Fields</h2>
+
+  <div class="search">
+    <input id="careerSearch" placeholder="Search careers...">
+    <button onclick="searchCareers()">Search</button>
+  </div>
+
+  <div class="grid" id="careerGrid">
+
+    <div class="card purple">
+      <div class="icon">💻</div>
+      <h3>Technology & IT</h3>
+      <p>Build digital products and solve problems using technology.</p>
+      <ul>
+        <li>Software Developer</li>
+        <li>Web Developer</li>
+        <li>Data Analyst</li>
+        <li>Cybersecurity Analyst</li>
+        <li>AI Researcher</li>
+      </ul>
+    </div>
+
+    <div class="card blue">
+      <div class="icon">🩺</div>
+      <h3>Medical & Healthcare</h3>
+      <p>Learn about careers focused on health and patient care.</p>
+      <ul>
+        <li>Doctor</li>
+        <li>Nurse</li>
+        <li>Pharmacist</li>
+        <li>Physiotherapist</li>
+        <li>Medical Researcher</li>
+      </ul>
+    </div>
+
+    <div class="card green">
+      <div class="icon">🔬</div>
+      <h3>Science & Research</h3>
+      <p>Discover the world through experiments and scientific research.</p>
+      <ul>
+        <li>Scientist</li>
+        <li>Researcher</li>
+        <li>Biotechnologist</li>
+        <li>Environmental Scientist</li>
+        <li>Physicist</li>
+      </ul>
+    </div>
+
+    <div class="card pink">
+      <div class="icon">📊</div>
+      <h3>Commerce & Finance</h3>
+      <p>Explore business, accounting, economics and finance.</p>
+      <ul>
+        <li>Chartered Accountant</li>
+        <li>Financial Analyst</li>
+        <li>Economist</li>
+        <li>Banking Professional</li>
+        <li>Entrepreneur</li>
+      </ul>
+    </div>
+
+    <div class="card orange">
+      <div class="icon">⚖️</div>
+      <h3>Law & Government</h3>
+      <p>Learn about justice, public service and administration.</p>
+      <ul>
+        <li>Lawyer</li>
+        <li>Judge</li>
+        <li>Civil Services</li>
+        <li>Government Officer</li>
+        <li>Legal Researcher</li>
+      </ul>
+    </div>
+
+    <div class="card cyan">
+      <div class="icon">🎨</div>
+      <h3>Creative & Design</h3>
+      <p>Turn creativity and imagination into professional skills.</p>
+      <ul>
+        <li>Graphic Designer</li>
+        <li>Animator</li>
+        <li>Architect</li>
+        <li>Photographer</li>
+        <li>UI/UX Designer</li>
+      </ul>
+    </div>
+
+    <div class="card purple">
+      <div class="icon">✈️</div>
+      <h3>Travel & Aviation</h3>
+      <p>Explore careers in travel, transport and aviation.</p>
+      <ul>
+        <li>Pilot</li>
+        <li>Air Traffic Controller</li>
+        <li>Travel Consultant</li>
+        <li>Hotel Manager</li>
+        <li>Tourism Professional</li>
+      </ul>
+    </div>
+
+    <div class="card green">
+      <div class="icon">🌾</div>
+      <h3>Agriculture & Environment</h3>
+      <p>Help improve agriculture and protect natural resources.</p>
+      <ul>
+        <li>Agricultural Scientist</li>
+        <li>Horticulturist</li>
+        <li>Forester</li>
+        <li>Environmental Consultant</li>
+        <li>Food Technologist</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="info">
+    <h2 class="heading">🛣️ Career Roadmap</h2>
+
+    <h3>Step 1 – Discover Your Interests</h3>
+    <p>Understand the subjects, activities and fields you enjoy.</p>
+
+    <h3>Step 2 – Explore Education</h3>
+    <p>Learn about school subjects, courses and qualifications needed.</p>
+
+    <h3>Step 3 – Develop Skills</h3>
+    <p>Build communication, creativity, problem-solving and technical skills.</p>
+
+    <h3>Step 4 – Gain Experience</h3>
+    <p>Try school projects, supervised activities and practical learning.</p>
+
+    <h3>Step 5 – Plan Your Future</h3>
+    <p>Compare career paths and choose a suitable next step.</p>
+  </div>
+
+  <div class="info">
+    <h2 class="heading">💡 Important Career Skills</h2>
+    <div class="grid">
+      <div class="card blue">
+        <h3>Communication</h3>
+        <p>Express ideas clearly and listen to others.</p>
+      </div>
+      <div class="card green">
+        <h3>Problem Solving</h3>
+        <p>Understand challenges and find solutions.</p>
+      </div>
+      <div class="card pink">
+        <h3>Creativity</h3>
+        <p>Think of new ideas and different approaches.</p>
+      </div>
+      <div class="card orange">
+        <h3>Digital Skills</h3>
+        <p>Use technology safely and effectively.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h2 class="heading">🌟 A Message for Students</h2>
+    <p>
+      Every student has different interests, abilities and goals.
+      There is no single career that is best for everyone.
+      Explore, learn, ask questions and make informed decisions.
+      Your future journey starts with curiosity and consistent learning!
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  <h2 style="color:#9c7bff">LIFEWISE</h2>
+  <p>Smart Technology, Better Future!</p>
+  <p>Created By: Riyanshu Kumar</p>
+  <p>© 2026 LIFEWISE | All Rights Reserved</p>
+  <a href="index.html">⬆ Back to Home</a>
+</footer>
+
+<script>
+function searchCareers(){
+  const query = document.getElementById("careerSearch")
+    .value.trim().toLowerCase();
+
+  const cards = document.querySelectorAll("#careerGrid .card");
+  let count = 0;
+
+  cards.forEach(card=>{
+    const match = card.innerText.toLowerCase().includes(query);
+    card.style.display = (!query || match) ? "block" : "none";
+    if(query && match) count++;
+  });
+
+  if(query && count === 0){
+    alert("No career found. Try another keyword.");
+  }
+}
+
+document.getElementById("careerSearch").addEventListener("keydown",e=>{
+  if(e.key === "Enter") searchCareers();
+});
+</script>
+
+</body>
+</html>

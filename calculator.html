@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEWISE | Smart Calculator</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left,#27205d,#0b0d21 65%);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND GLOW */
+.glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .4;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow1 {
+  background: #9b39ff;
+  top: 5%;
+  left: -100px;
+}
+
+.glow2 {
+  background: #008cff;
+  right: -100px;
+  bottom: 5%;
+}
+
+/* HEADER */
+header {
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(17,19,44,.9);
+  border-bottom: 1px solid #57499a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  background: linear-gradient(90deg,#c99bff,#00eaff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: #ddd8ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #00eaff;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 45px 15px 25px;
+}
+
+.hero h1 {
+  font-size: clamp(30px,5vw,45px);
+  background: linear-gradient(90deg,#d09aff,#00eaff,#ff83d0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #b9bde0;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* CALCULATOR AREA */
+.calculator-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 25px 15px 65px;
+}
+
+/* 3D BOX */
+.calculator {
+  width: 100%;
+  max-width: 390px;
+  padding: 25px;
+  border-radius: 28px;
+  background: linear-gradient(145deg,#292b59,#11142e);
+  border: 1px solid #7661c4;
+  box-shadow:
+    0 15px 0 #080a1c,
+    0 25px 45px #0009,
+    0 0 35px #774dff55,
+    inset 0 1px 3px #ffffff30;
+  transform: perspective(900px) rotateX(2deg);
+  transition: .3s;
+}
+
+.calculator:hover {
+  transform: perspective(900px) rotateX(0deg) translateY(-5px);
+  box-shadow:
+    0 15px 0 #080a1c,
+    0 30px 50px #0009,
+    0 0 40px #00aaff55;
+}
+
+/* DISPLAY */
+.display {
+  background: linear-gradient(145deg,#080b20,#171b3a);
+  border: 1px solid #454c88;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 22px;
+  min-height: 115px;
+  box-shadow: inset 0 5px 15px #0009;
+  text-align: right;
+  overflow: hidden;
+}
+
+.previous {
+  min-height: 23px;
+  color: #9ba3d5;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.current {
+  color: #00eaff;
+  font-size: clamp(28px,8vw,36px);
+  font-weight: 700;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+/* BUTTON GRID */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.btn {
+  min-height: 62px;
+  border: 1px solid #54548e;
+  border-radius: 14px;
+  background: linear-gradient(145deg,#30345f,#191d3c);
+  color: white;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #090b20,
+              0 8px 13px #0005,
+              inset 0 1px 2px #ffffff20;
+  transition: .15s;
+}
+
+.btn:hover {
+  border-color: #00eaff;
+  color: #00eaff;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #090b20;
+}
+
+.operator {
+  background: linear-gradient(145deg,#773fe0,#42269b);
+  border-color: #9d78ff;
+}
+
+.special {
+  background: linear-gradient(145deg,#d34caa,#81358f);
+  border-color: #f08bdd;
+}
+
+.equal {
+  background: linear-gradient(145deg,#00c9db,#0878d8);
+  border-color: #5af1ff;
+  color: #061b35;
+}
+
+.equal:hover {
+  color: white;
+}
+
+.clear {
+  background: linear-gradient(145deg,#ff5b80,#b52258);
+  border-color: #ff9ab2;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+/* FEATURES */
+.features {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto 55px;
+}
+
+.features h2 {
+  text-align: center;
+  color: #c8b5ff;
+  margin-bottom: 22px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 17px;
+}
+
+.feature-card {
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  background: linear-gradient(145deg,#25274e,#12152e);
+  border: 1px solid #504b88;
+  box-shadow: 0 7px 0 #090b1c,0 12px 20px #0005;
+  transition: .3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: #00eaff;
+}
+
+.feature-card h3 {
+  color: #00eaff;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  color: #b5b8d8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 27px;
+  background: #080a19;
+  border-top: 1px solid #45417d;
+  color: #aeb2d5;
+}
+
+footer strong {
+  color: #c4a1ff;
+}
+
+@media(max-width:480px) {
+  header {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  .calculator {
+    padding: 19px;
+  }
+
+  .buttons {
+    gap: 9px;
+  }
+
+  .btn {
+    min-height: 56px;
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<header>
+  <div class="logo">🌐 LIFEWISE</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="education.html">Education</a>
+    <a href="language.html">Languages</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>🧮 Smart Calculator</h1>
+  <p>
+    Calculate Smarter, Faster and Easier!
+    <br>
+    Your Digital Mathematics Assistant.
+  </p>
+</section>
+
+<main class="calculator-wrapper">
+
+  <div class="calculator">
+
+    <div class="display">
+      <div class="previous" id="previous"></div>
+      <div class="current" id="display">0</div>
+    </div>
+
+    <div class="buttons">
+
+      <button class="btn clear" onclick="clearAll()">AC</button>
+      <button class="btn special" onclick="deleteLast()">DEL</button>
+      <button class="btn special" onclick="percentage()">%</button>
+      <button class="btn operator" onclick="chooseOperator('/')">÷</button>
+
+      <button class="btn" onclick="appendNumber('7')">7</button>
+      <button class="btn" onclick="appendNumber('8')">8</button>
+      <button class="btn" onclick="appendNumber('9')">9</button>
+      <button class="btn operator" onclick="chooseOperator('*')">×</button>
+
+      <button class="btn" onclick="appendNumber('4')">4</button>
+      <button class="btn" onclick="appendNumber('5')">5</button>
+      <button class="btn" onclick="appendNumber('6')">6</button>
+      <button class="btn operator" onclick="chooseOperator('-')">−</button>
+
+      <button class="btn" onclick="appendNumber('1')">1</button>
+      <button class="btn" onclick="appendNumber('2')">2</button>
+      <button class="btn" onclick="appendNumber('3')">3</button>
+      <button class="btn operator" onclick="chooseOperator('+')">+</button>
+
+      <button class="btn special" onclick="squareRoot()">√</button>
+      <button class="btn zero" onclick="appendNumber('0')">0</button>
+      <button class="btn" onclick="appendDecimal()">.</button>
+
+      <button class="btn equal" onclick="calculate()" style="grid-column:span 4">
+        = CALCULATE
+      </button>
+
+    </div>
+  </div>
+
+</main>
+
+<section class="features">
+  <h2>✨ Calculator Features</h2>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>➕ Basic Maths</h3>
+      <p>Addition, subtraction, multiplication and division.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>📊 Percentage</h3>
+      <p>Calculate percentages easily.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>√ Square Root</h3>
+      <p>Find the square root of positive numbers.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>⚡ Fast Calculation</h3>
+      <p>Instant results with a simple interface.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>🌐 LIFEWISE Smart Calculator</h3>
+  <p>Smart Technology, Better Future!</p>
+  <p>Created By: <strong>Riyanshu Kumar</strong></p>
+</footer>
+
+<script>
+const display = document.getElementById("display");
+const previous = document.getElementById("previous");
+
+let currentValue = "0";
+let storedValue = null;
+let operator = null;
+let waitingForNext = false;
+
+function updateDisplay() {
+  display.textContent = currentValue;
+}
+
+function appendNumber(number) {
+  if (currentValue === "Error") clearAll();
+
+  if (waitingForNext) {
+    currentValue = number;
+    waitingForNext = false;
+  } else {
+    currentValue = currentValue === "0" ? number : currentValue + number;
+  }
+
+  updateDisplay();
+}
+
+function appendDecimal() {
+  if (waitingForNext) {
+    currentValue = "0";
+    waitingForNext = false;
+  }
+
+  if (!currentValue.includes(".")) {
+    currentValue += ".";
+  }
+
+  updateDisplay();
+}
+
+function chooseOperator(nextOperator) {
+  const inputValue = Number(currentValue);
+
+  if (!Number.isFinite(inputValue)) return;
+
+  if (operator && !waitingForNext) {
+    calculate();
+  }
+
+  storedValue = Number(currentValue);
+  operator = nextOperator;
+  waitingForNext = true;
+
+  previous.textContent = storedValue + " " + operator;
+}
+
+function calculate() {
+  if (operator === null || storedValue === null) return;
+
+  const secondValue = Number(currentValue);
+  let result;
+
+  switch (operator) {
+    case "+":
+      result = storedValue + secondValue;
+      break;
+
+    case "-":
+      result = storedValue - secondValue;
+      break;
+
+    case "*":
+      result = storedValue * secondValue;
+      break;
+
+    case "/":
+      if (secondValue === 0) {
+        currentValue = "Error";
+        previous.textContent = "Cannot divide by zero";
+        storedValue = null;
+        operator = null;
+        waitingForNext = true;
+        updateDisplay();
+        return;
+      }
+      result = storedValue / secondValue;
+      break;
+  }
+
+  previous.textContent = storedValue + " " + operator + " " + secondValue + " =";
+
+  currentValue = String(Number(result.toPrecision(12)));
+  storedValue = null;
+  operator = null;
+  waitingForNext = true;
+
+  updateDisplay();
+}
+
+function clearAll() {
+  currentValue = "0";
+  storedValue = null;
+  operator = null;
+  waitingForNext = false;
+  previous.textContent = "";
+  updateDisplay();
+}
+
+function deleteLast() {
+  if (currentValue === "Error" || waitingForNext) {
+    currentValue = "0";
+    waitingForNext = false;
+  } else {
+    currentValue = currentValue.length > 1
+      ? currentValue.slice(0, -1)
+      : "0";
+  }
+
+  updateDisplay();
+}
+
+function percentage() {
+  const value = Number(currentValue);
+
+  if (!Number.isFinite(value)) return;
+
+  currentValue = String(value / 100);
+  updateDisplay();
+  previous.textContent = "Percentage";
+  waitingForNext = true;
+}
+
+function squareRoot() {
+  const value = Number(currentValue);
+
+  if (!Number.isFinite(value) || value < 0) {
+    currentValue = "Error";
+    previous.textContent = "Invalid square root";
+  } else {
+    previous.textContent = "√" + currentValue;
+    currentValue = String(Number(Math.sqrt(value).toPrecision(12)));
+  }
+
+  waitingForNext = true;
+  updateDisplay();
+}
+
+/* KEYBOARD SUPPORT */
+document.addEventListener("keydown", function(event) {
+  if (/^[0-9]$/.test(event.key)) {
+    appendNumber(event.key);
+  } else if (event.key === ".") {
+    appendDecimal();
+  } else if (["+", "-", "*", "/"].includes(event.key)) {
+    chooseOperator(event.key);
+  } else if (event.key === "Enter" || event.key === "=") {
+    calculate();
+  } else if (event.key === "Backspace") {
+    deleteLast();
+  } else if (event.key === "Escape") {
+    clearAll();
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEWISE | Innovation Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#070b22,#170d3c,#061d38);
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    background:#10132deF;
+    border-bottom:1px solid #765cff;
+    box-shadow:0 5px 25px #765cff40;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:bold;
+    color:#7ceeff;
+    text-shadow:0 0 15px #00dfff;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{color:#00eaff;}
+
+.hero{
+    min-height:440px;
+    padding:75px 20px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at 20% 30%,#7138ff40,transparent 35%),
+    radial-gradient(circle at 80% 50%,#00d9ff30,transparent 35%);
+}
+
+.hero-icon{
+    font-size:75px;
+    filter:drop-shadow(0 0 22px #00eaff);
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-13px);}
+}
+
+.hero h1{
+    font-size:clamp(36px,6vw,60px);
+    margin:20px 0;
+    background:linear-gradient(90deg,#00eaff,#a77aff,#ff70c8,#75ffbd);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:800px;
+    color:#d4ddff;
+    line-height:1.8;
+    font-size:16px;
+}
+
+.creator{
+    margin-top:22px;
+    color:#70eaff;
+    font-weight:bold;
+}
+
+.section-title{
+    text-align:center;
+    font-size:30px;
+    margin:55px 15px 25px;
+    color:#83eaff;
+    text-shadow:0 0 15px #00cfff65;
+}
+
+.intro{
+    width:90%;
+    max-width:1050px;
+    margin:25px auto;
+    padding:30px;
+    border-radius:24px;
+    background:linear-gradient(145deg,#242456,#111b3b);
+    border:1px solid #795cff;
+    box-shadow:0 12px 30px #0008,0 0 18px #795cff30;
+    line-height:1.9;
+}
+
+.intro h2{
+    color:#d09aff;
+    margin-bottom:15px;
+}
+
+.intro p{color:#dce5ff;}
+
+.grid{
+    width:90%;
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:23px;
+}
+
+.card{
+    padding:25px;
+    border-radius:22px;
+    background:linear-gradient(145deg,#202952,#11152e);
+    border:1px solid #626cff;
+    box-shadow:0 12px 25px #0008,inset 0 1px 12px #9b8aff18;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-9px) scale(1.02);
+    border-color:#00eaff;
+    box-shadow:0 15px 30px #00cfff40;
+}
+
+.card .icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#8cecff;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#d0dafa;
+    font-size:14px;
+    line-height:1.75;
+}
+
+.card button{
+    width:100%;
+    margin-top:18px;
+}
+
+button{
+    border:none;
+    padding:13px 19px;
+    border-radius:12px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(135deg,#784dff,#00bfff);
+    box-shadow:0 6px 0 #28205e,0 10px 20px #4e55ff50;
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    filter:brightness(1.2);
+}
+
+button:active{transform:translateY(2px);}
+
+.detail{
+    display:none;
+    width:90%;
+    max-width:1050px;
+    margin:30px auto;
+    padding:30px;
+    border-radius:22px;
+    background:linear-gradient(145deg,#17274d,#17133b);
+    border:1px solid #00eaff;
+    box-shadow:0 0 25px #00cfff35;
+    line-height:1.85;
+}
+
+.detail h2{color:#8cecff;margin-bottom:15px;}
+.detail h3{color:#d49aff;margin:20px 0 8px;}
+.detail p,.detail li{color:#e0e7ff;}
+.detail ul{padding-left:22px;}
+
+.steps{
+    width:90%;
+    max-width:1050px;
+    margin:25px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:18px;
+}
+
+.step{
+    padding:23px;
+    background:#17234b;
+    border:1px solid #5e6fff;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 8px 20px #0006;
+}
+
+.step span{font-size:35px;}
+.step h3{color:#85eaff;margin:12px 0;}
+.step p{color:#d0dafa;line-height:1.6;font-size:14px;}
+
+.quiz{
+    width:90%;
+    max-width:750px;
+    margin:30px auto 65px;
+    padding:30px;
+    border-radius:23px;
+    background:linear-gradient(145deg,#27265b,#111b38);
+    border:1px solid #a079ff;
+    box-shadow:0 12px 30px #0008;
+}
+
+.quiz h2{color:#8cecff;margin-bottom:20px;}
+.quiz-option{
+    display:block;
+    width:100%;
+    margin:12px 0;
+    text-align:left;
+    background:#26345c;
+    box-shadow:none;
+    border:1px solid #6876ae;
+}
+
+#quizMessage{margin-top:18px;color:#8effc5;font-weight:bold;}
+
+footer{
+    padding:30px 15px;
+    text-align:center;
+    background:#090e25;
+    border-top:1px solid #6555cf;
+    color:#b8c8ee;
+}
+
+footer h3{color:#83eaff;margin-bottom:10px;}
+
+@media(max-width:600px){
+    header{justify-content:center;text-align:center;}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;}
+    .hero{padding:55px 18px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💡 LIFEWISE</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="education.html">Education</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="calculator.html">Calculator</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-icon">🚀</div>
+    <h1>Innovation Universe</h1>
+    <p>
+        Welcome to the LIFEWISE Innovation Hub!
+        Innovation means turning creative ideas into useful solutions.
+        Explore modern inventions, scientific discoveries and technologies
+        that are helping us build a smarter, safer and more sustainable future.
+    </p>
+    <div class="creator">Created By: Riyanshu Kumar</div>
+</section>
+
+<section class="intro">
+    <h2>💡 What is Innovation?</h2>
+    <p>
+        Innovation is the process of developing new ideas, methods, products
+        or services, or improving existing ones to solve problems and create value.
+        It combines creativity, knowledge, scientific thinking and practical action.
+    </p>
+
+    <h3 style="color:#80eaff;margin-top:20px;">Why is Innovation Important?</h3>
+    <p>
+        Innovation helps society solve everyday challenges, improve education,
+        support healthcare, protect the environment and develop new technology.
+        It can make work more efficient and create opportunities for future generations.
+    </p>
+
+    <h3 style="color:#80eaff;margin-top:20px;">Innovation in Everyday Life</h3>
+    <p>
+        Smartphones, online learning, solar panels, electric vehicles,
+        digital payments and medical equipment are examples of innovations
+        that influence our daily lives.
+    </p>
+</section>
+
+<h2 class="section-title">🌟 Explore Major Innovations</h2>
+
+<section class="grid">
+
+    <div class="card">
+        <div class="icon">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>AI helps computers perform tasks such as recognizing images, understanding language and finding patterns in data.</p>
+        <button onclick="showDetail('ai')">Learn More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Space Technology</h3>
+        <p>Satellites, rockets and space missions help us study Earth, explore space and improve communication.</p>
+        <button onclick="showDetail('space')">Learn More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🌱</div>
+        <h3>Green Technology</h3>
+        <p>Green technology aims to reduce environmental harm and use natural resources more responsibly.</p>
+        <button onclick="showDetail('green')">Learn More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🏥</div>
+        <h3>Medical Innovation</h3>
+        <p>Medical innovations include diagnostic tools, vaccines, medical imaging and improved treatment technologies.</p>
+        <button onclick="showDetail('medical')">Learn More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🏙️</div>
+        <h3>Smart Cities</h3>
+        <p>Smart city technologies use data and digital systems to improve transport, public services and resource management.</p>
+        <button onclick="showDetail('city')">Learn More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Renewable Energy</h3>
+        <p>Solar, wind and hydropower provide energy from sources that are naturally replenished.</p>
+        <button onclick="showDetail('energy')">Learn More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🧬</div>
+        <h3>Biotechnology</h3>
+        <p>Biotechnology uses living organisms or biological processes in agriculture, medicine and research.</p>
+        <button onclick="showDetail('bio')">Learn More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🦾</div>
+        <h3>Robotics</h3>
+        <p>Robots are programmable machines that can perform tasks in factories, hospitals, laboratories and homes.</p>
+        <button onclick="showDetail('robot')">Learn More</button>
+    </div>
+
+</section>
+
+<div class="detail" id="detailBox"></div>
+
+<h2 class="section-title">🔬 How Does Innovation Happen?</h2>
+
+<section class="steps">
+    <div class="step">
+        <span>❓</span>
+        <h3>1. Identify</h3>
+        <p>Find a problem or a need that should be solved.</p>
+    </div>
+    <div class="step">
+        <span>💡</span>
+        <h3>2. Imagine</h3>
+        <p>Think creatively and develop possible solutions.</p>
+    </div>
+    <div class="step">
+        <span>🧪</span>
+        <h3>3. Experiment</h3>
+        <p>Build a model, test your idea and learn from results.</p>
+    </div>
+    <div class="step">
+        <span>🔧</span>
+        <h3>4. Improve</h3>
+        <p>Correct problems and make the solution better.</p>
+    </div>
+    <div class="step">
+        <span>🌍</span>
+        <h3>5. Apply</h3>
+        <p>Use the solution to create a positive impact.</p>
+    </div>
+</section>
+
+<section class="intro">
+    <h2>🇮🇳 Innovation and India</h2>
+    <p>
+        India has a growing science and technology ecosystem.
+        Indian scientists, engineers, researchers and entrepreneurs contribute
+        to space research, digital services, agriculture, healthcare and renewable energy.
+        ISRO's space missions, digital payment systems and advances in scientific
+        research are examples of innovation in India.
+    </p>
+
+    <h3 style="color:#80eaff;margin-top:20px;">The Role of Students</h3>
+    <p>
+        Students can become innovators by observing everyday problems,
+        asking questions, learning science, working in teams and building
+        simple models. A useful innovation does not always need to be expensive.
+        Even a small idea can make a meaningful difference.
+    </p>
+</section>
+
+<h2 class="section-title">🔮 Future Technologies</h2>
+
+<section class="grid">
+    <div class="card">
+        <div class="icon">🧠</div>
+        <h3>Advanced AI</h3>
+        <p>Future AI systems may support research, education and complex problem-solving, with careful human oversight.</p>
+    </div>
+    <div class="card">
+        <div class="icon">🌊</div>
+        <h3>Ocean Exploration</h3>
+        <p>Underwater robots and sensors help scientists study oceans and marine ecosystems.</p>
+    </div>
+    <div class="card">
+        <div class="icon">🔋</div>
+        <h3>Better Batteries</h3>
+        <p>Research aims to develop batteries that store energy more effectively and support clean transport.</p>
+    </div>
+    <div class="card">
+        <div class="icon">🧑‍🚀</div>
+        <h3>Space Exploration</h3>
+        <p>Scientists are researching new ways to explore the Moon, Mars and other parts of our Solar System.</p>
+    </div>
+</section>
+
+<h2 class="section-title">🏆 Innovation Quiz</h2>
+
+<div class="quiz">
+    <h2>Test Your Knowledge</h2>
+    <p id="question" style="line-height:1.6;margin-bottom:18px;"></p>
+    <div id="options"></div>
+    <p id="quizMessage"></p>
+    <p id="score" style="color:#8cecff;margin:15px 0;">Score: 0</p>
+    <button onclick="nextQuestion()">Next Question ➜</button>
+    <button onclick="restartQuiz()" style="margin-left:8px;">Restart ↻</button>
+</div>
+
+<footer>
+    <h3>💡 LIFEWISE – Smart Technology, Better Future!</h3>
+    <p>Created By: Riyanshu Kumar</p>
+    <p style="margin-top:10px;">Imagine • Innovate • Inspire</p>
+    <p style="margin-top:10px;">© 2026 LIFEWISE | Innovation Hub</p>
+</footer>
+
+<script>
+const details = {
+ai:{
+title:"🤖 Artificial Intelligence (AI)",
+intro:"Artificial Intelligence is a branch of computer science that develops systems capable of performing tasks that usually require human-like intelligence.",
+sections:[
+["How does AI work?","AI systems use data, algorithms and computing power to identify patterns, make predictions or generate useful outputs. Different AI systems are designed for different tasks."],
+["Applications of AI","AI is used in language translation, image recognition, navigation, educational tools, scientific research and some medical support systems."],
+["Benefits","AI can help people analyze large amounts of information, automate repetitive tasks and explore possible solutions."],
+["Challenges and Responsibility","AI can make mistakes and may reflect unfair patterns in its data. Privacy, accuracy, fairness and human supervision are important."]
+]},
+space:{
+title:"🚀 Space Technology",
+intro:"Space technology includes the equipment, spacecraft, satellites and scientific instruments used to explore space and study Earth.",
+sections:[
+["Satellites","Satellites support communication, weather forecasting, navigation, disaster monitoring and scientific research."],
+["Rockets","Rockets carry spacecraft and satellites beyond Earth's atmosphere. They work by expelling gas to produce thrust."],
+["Space Research","Space missions help scientists study planets, stars, the Sun and the history of our universe."],
+["India's Contribution","ISRO develops launch vehicles, satellites and spacecraft. Missions such as Chandrayaan and Aditya-L1 have advanced India's space research."]
+]},
+green:{
+title:"🌱 Green Technology",
+intro:"Green technology refers to products, processes and systems designed to reduce environmental damage and use resources efficiently.",
+sections:[
+["Examples","Solar panels, wind turbines, energy-efficient buildings, electric public transport and water-saving systems are examples."],
+["Why is it important?","It can reduce pollution, conserve natural resources and support a more sustainable way of living."],
+["Green Habits","Save electricity, reduce waste, reuse materials, conserve water and choose sustainable options whenever possible."]
+]},
+medical:{
+title:"🏥 Medical Innovation",
+intro:"Medical innovation improves how health conditions are prevented, detected, monitored and treated.",
+sections:[
+["Medical Imaging","X-rays, ultrasound, CT scans and MRI help healthcare professionals examine structures inside the body."],
+["Vaccines","Vaccines train the immune system to recognize particular disease-causing organisms and help protect people from infections."],
+["Digital Health","Electronic health records and telemedicine can support communication and access to healthcare."],
+["Responsible Use","Medical technology should be used with qualified healthcare professionals and proper safety standards."]
+]},
+city:{
+title:"🏙️ Smart Cities",
+intro:"A smart city uses technology, data and thoughtful planning to improve urban services and quality of life.",
+sections:[
+["Smart Transport","Traffic monitoring, public transport information and intelligent signals can help improve urban mobility."],
+["Smart Energy","Efficient lighting and smart electricity systems can help reduce energy waste."],
+["Water Management","Sensors can help monitor water supply, detect leaks and support better planning."],
+["Citizen Services","Digital public services can make some city services easier to access."]
+]},
+energy:{
+title:"⚡ Renewable Energy",
+intro:"Renewable energy comes from natural sources that are replenished over time.",
+sections:[
+["Solar Energy","Solar panels convert sunlight into electrical energy."],
+["Wind Energy","Wind turbines convert the movement of air into electricity."],
+["Hydropower","Hydropower uses moving or falling water to generate electricity."],
+["Importance","Renewable energy can reduce dependence on fossil fuels, although every energy source needs careful planning and environmental assessment."]
+]},
+bio:{
+title:"🧬 Biotechnology",
+intro:"Biotechnology uses living organisms, cells or biological processes to develop useful products and solutions.",
+sections:[
+["Agriculture","Biotechnology can support crop research, plant disease detection and the development of improved farming methods."],
+["Medicine","It contributes to vaccines, diagnostic tests and the production of some medicines."],
+["Environment","Some biological processes are used in wastewater treatment and environmental research."],
+["Responsible Research","Biotechnology research requires safety checks, ethical standards and scientific evidence."]
+]},
+robot:{
+title:"🦾 Robotics",
+intro:"Robotics is the field of designing, building, programming and operating robots.",
+sections:[
+["Main Parts","A robot may include sensors, a controller, motors, a power source and mechanical parts."],
+["Applications","Robots are used in manufacturing, scientific exploration, agriculture, medicine and disaster-response research."],
+["Sensors","Sensors help robots detect information about their surroundings, such as distance, light or temperature."],
+["Human Role","People design, supervise, maintain and improve robotic systems."]
+]}
+};
+
+function showDetail(key){
+    const item=details[key];
+    const box=document.getElementById("detailBox");
+
+    let html=`<h2>${item.title}</h2><p>${item.intro}</p>`;
+
+    item.sections.forEach(section=>{
+        html+=`<h3>${section[0]}</h3><p>${section[1]}</p>`;
+    });
+
+    box.innerHTML=html;
+    box.style.display="block";
+    box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+const questions=[
+{q:"What is innovation?",o:["Copying everything","Creating or improving useful ideas","Avoiding problems","Only using old methods"],a:1},
+{q:"What does AI stand for?",o:["Automatic Internet","Artificial Intelligence","Advanced Information","Applied Innovation"],a:1},
+{q:"Which is a renewable energy source?",o:["Coal","Petrol","Solar energy","Diesel"],a:2},
+{q:"Which Indian organisation conducts space missions?",o:["ISRO","WHO","UNESCO","IMF"],a:0},
+{q:"What is the main purpose of a robot's sensor?",o:["To decorate it","To detect information","To print books","To store food"],a:1},
+{q:"Which technology helps convert sunlight into electricity?",o:["Solar panels","Diesel engines","Coal furnaces","Plastic sheets"],a:0},
+{q:"Which field uses living organisms or biological processes?",o:["Biotechnology","Astronomy","Geometry","Geography"],a:0},
+{q:"Which is an example of medical imaging?",o:["MRI","Keyboard","Wind turbine","Calculator"],a:0}
+];
+
+let current=0;
+let points=0;
+let answered=false;
+
+function renderQuestion(){
+    answered=false;
+    const q=questions[current];
+    document.getElementById("question").innerText=
+    `Question ${current+1} of ${questions.length}: ${q.q}`;
+
+    document.getElementById("quizMessage").innerText="";
+    const options=document.getElementById("options");
+    options.innerHTML="";
+
+    q.o.forEach((option,index)=>{
+        const btn=document.createElement("button");
+        btn.className="quiz-option";
+        btn.innerText=String.fromCharCode(65+index)+". "+option;
+        btn.onclick=()=>checkAnswer(index);
+        options.appendChild(btn);
+    });
+
+    document.getElementById("score").innerText="Score: "+points;
+}
+
+function checkAnswer(index){
+    if(answered)return;
+    answered=true;
+    const correct=questions[current].a;
+
+    if(index===correct){
+        points++;
+        document.getElementById("quizMessage").innerText="🎉 Correct answer! Excellent!";
+    }else{
+        document.getElementById("quizMessage").innerText=
+        "Good try! Correct answer: "+questions[current].o[correct];
+    }
+
+    document.querySelectorAll(".quiz-option").forEach((btn,i)=>{
+        btn.disabled=true;
+        if(i===correct)btn.style.border="2px solid #42f5a4";
+    });
+
+    document.getElementById("score").innerText="Score: "+points;
+}
+
+function nextQuestion(){
+    if(current===questions.length-1){
+        document.getElementById("question").innerText=
+        "🏆 Quiz completed! Your score: "+points+" / "+questions.length;
+        document.getElementById("options").innerHTML="";
+        document.getElementById("quizMessage").innerText=
+        "Great learning! Press Restart to play again.";
+        return;
+    }
+    current++;
+    renderQuestion();
+}
+
+function restartQuiz(){
+    current=0;
+    points=0;
+    renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>

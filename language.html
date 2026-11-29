@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEWISE | Language Academy</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+:root {
+  --purple: #8952ff;
+  --blue: #168cff;
+  --cyan: #00e5ff;
+  --dark: #11132c;
+  --white: #ffffff;
+}
+
+body {
+  background: #0b0d20;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* BACKGROUND */
+.bg-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .35;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow1 {
+  background: #8b35ff;
+  top: 5%;
+  left: -100px;
+}
+
+.glow2 {
+  background: #008cff;
+  right: -100px;
+  bottom: 5%;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: rgba(17,19,44,.9);
+  border-bottom: 1px solid #51418b;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  background: linear-gradient(90deg,#bd8aff,#00dfff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+nav {
+  display: flex;
+  gap: 23px;
+}
+
+nav a {
+  color: #dedaff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--cyan);
+}
+
+/* HERO */
+.hero {
+  padding: 65px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  background: linear-gradient(115deg,#29165d,#102c63,#101a3b);
+  border-bottom: 1px solid #4e50a2;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: clamp(32px,5vw,52px);
+  margin-bottom: 15px;
+  background: linear-gradient(90deg,#d7b7ff,#00eaff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #d6d9ff;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.robot {
+  width: 155px;
+  height: 155px;
+  border-radius: 35px;
+  background: linear-gradient(145deg,#864bff,#087dff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 85px;
+  box-shadow: 0 20px 35px #0008,
+              0 0 35px #6849ff88,
+              inset 0 2px 5px #ffffff88;
+  transform: perspective(700px) rotateY(-12deg);
+  animation: robotFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes robotFloat {
+  to { transform: perspective(700px) rotateY(12deg) translateY(-10px); }
+}
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+  width: 90%;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.stat {
+  padding: 20px 12px;
+  text-align: center;
+  background: linear-gradient(145deg,#22254b,#13152e);
+  border: 1px solid #6254aa;
+  border-radius: 18px;
+  box-shadow: 0 9px 0 #090b1c,
+              0 14px 25px #0007,
+              inset 0 1px 3px #ffffff22;
+}
+
+.stat h3 {
+  font-size: 23px;
+  color: #00e5ff;
+  margin-bottom: 5px;
+}
+
+.stat p {
+  color: #b7b9dc;
+  font-size: 13px;
+}
+
+/* MAIN */
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: 45px auto;
+}
+
+.section-heading {
+  margin-bottom: 12px;
+  font-size: 28px;
+  color: #d6c6ff;
+}
+
+.section-description {
+  color: #aeb2d5;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* LANGUAGE GRID */
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 20px;
+}
+
+.language-card {
+  background: linear-gradient(145deg,#25264f,#14162e);
+  padding: 24px 16px;
+  border-radius: 22px;
+  border: 1px solid #51458c;
+  text-align: center;
+  box-shadow: 0 9px 0 #080a1b,
+              0 15px 25px #0006,
+              inset 0 1px 3px #ffffff20;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.language-card:hover {
+  transform: translateY(-9px) scale(1.02);
+  border-color: #00ddff;
+  box-shadow: 0 9px 0 #080a1b,
+              0 18px 30px #087dff44,
+              0 0 20px #00d9ff33;
+}
+
+.flag {
+  font-size: 44px;
+  margin-bottom: 12px;
+}
+
+.language-card h3 {
+  font-size: 18px;
+  margin-bottom: 7px;
+  color: #fff;
+}
+
+.language-card p {
+  font-size: 12px;
+  color: #aeb3dc;
+}
+
+.start-btn {
+  margin-top: 16px;
+  background: linear-gradient(100deg,#8a4bff,#087eff);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  padding: 11px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #352080;
+}
+
+.start-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #352080;
+}
+
+/* LESSON BOX */
+.lesson-box {
+  margin-top: 55px;
+  padding: 30px;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#22244c,#11132b);
+  border: 1px solid #6554b4;
+  box-shadow: 0 12px 0 #080a1b,
+              0 20px 40px #0008,
+              inset 0 1px 3px #ffffff20;
+  min-height: 220px;
+}
+
+.lesson-box h2 {
+  color: #bfa4ff;
+  margin-bottom: 12px;
+}
+
+.lesson-box p {
+  color: #b8bddf;
+  line-height: 1.6;
+}
+
+/* PROGRESS */
+.progress-track {
+  height: 13px;
+  background: #090b20;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 18px 0 28px;
+  border: 1px solid #49416f;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,#8b4dff,#00e5ff);
+  border-radius: 20px;
+  transition: .4s;
+}
+
+/* WORD CARD */
+.word-card {
+  background: linear-gradient(135deg,#302060,#123c70);
+  padding: 27px;
+  text-align: center;
+  border-radius: 19px;
+  border: 1px solid #7460d4;
+  box-shadow: 0 8px 0 #090b20,
+              0 13px 25px #0006;
+  margin: 25px 0;
+}
+
+.word-card h2 {
+  color: #00e5ff;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.word-card p {
+  color: white;
+  font-size: 17px;
+}
+
+/* QUESTION */
+.question-title {
+  color: white;
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 22px 0;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.option {
+  padding: 17px;
+  background: linear-gradient(145deg,#262950,#151831);
+  border: 2px solid #4e4b87;
+  color: white;
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 5px 0 #090b1c;
+  transition: .2s;
+}
+
+.option:hover:not(:disabled) {
+  border-color: #00e5ff;
+  transform: translateY(-3px);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.correct {
+  background: #124b3c;
+  border-color: #20e6a0;
+  color: #aaffd8;
+}
+
+.option.wrong {
+  background: #572333;
+  border-color: #ff6685;
+  color: #ffd4dc;
+}
+
+/* FEEDBACK */
+.feedback {
+  min-height: 28px;
+  margin-top: 22px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* BUTTON */
+.main-btn {
+  padding: 14px 28px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(100deg,#934bff,#078bff,#00c9d7);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #30206d,
+              0 12px 22px #087dff33;
+}
+
+.main-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.main-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #30206d;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 70px;
+  padding: 30px 15px;
+  text-align: center;
+  background: #080a1a;
+  border-top: 1px solid #45417d;
+}
+
+footer h3 {
+  color: #b99aff;
+  margin-bottom: 8px;
+}
+
+footer p {
+  color: #9da2c9;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  .hero {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .stats {
+    gap: 9px;
+  }
+
+  .stat {
+    padding: 14px 5px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-box {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+
+<header>
+  <div class="logo">🌐 LIFEWISE</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="education.html">Education</a>
+    <a href="signin.html">Sign In</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>🗣️ Language Academy</h1>
+    <p>
+      Welcome to your smart language learning classroom!
+      Learn new languages, improve vocabulary, practise grammar
+      and test your knowledge with interactive quizzes.
+    </p>
+  </div>
+  <div class="robot">🤖</div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <h3 id="xp">0</h3>
+    <p>⭐ Total XP</p>
+  </div>
+  <div class="stat">
+    <h3 id="completed">0</h3>
+    <p>📚 Correct Answers</p>
+  </div>
+  <div class="stat">
+    <h3 id="level">1</h3>
+    <p>🏆 Your Level</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <h2 class="section-heading">🌍 Explore Languages</h2>
+  <p class="section-description">
+    Choose your favourite language and begin your learning adventure.
+  </p>
+
+  <div class="language-grid" id="languageGrid"></div>
+
+  <section class="lesson-box" id="lessonBox">
+    <h2>🤖 Your Smart Classroom</h2>
+    <p>
+      Select a language above to start learning.
+      Your lessons and quizzes will appear here.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <h3>🌐 LIFEWISE Language Academy</h3>
+  <p>Learn Today, Communicate Tomorrow!</p>
+  <p>Created By: Riyanshu Kumar</p>
+</footer>
+
+<script>
+const languages = [
+  {name:"English",flag:"🇬🇧"},
+  {name:"Hindi",flag:"🇮🇳"},
+  {name:"Sanskrit",flag:"📜"},
+  {name:"French",flag:"🇫🇷"},
+  {name:"Spanish",flag:"🇪🇸"},
+  {name:"German",flag:"🇩🇪"},
+  {name:"Japanese",flag:"🇯🇵"},
+  {name:"Korean",flag:"🇰🇷"},
+  {name:"Chinese",flag:"🇨🇳"},
+  {name:"Arabic",flag:"🇸🇦"},
+  {name:"Russian",flag:"🇷🇺"},
+  {name:"Italian",flag:"🇮🇹"},
+  {name:"Portuguese",flag:"🇵🇹"},
+  {name:"Bengali",flag:"🇧🇩"},
+  {name:"Tamil",flag:"🇮🇳"},
+  {name:"Telugu",flag:"🇮🇳"},
+  {name:"Marathi",flag:"🇮🇳"},
+  {name:"Punjabi",flag:"🇮🇳"},
+  {name:"Urdu",flag:"🇵🇰"},
+  {name:"Gujarati",flag:"🇮🇳"}
+];
+
+/* STARTER LESSONS */
+const lessons = {
+  English: [
+    {word:"Hello",meaning:"नमस्ते",question:"What is the meaning of Hello?",options:["नमस्ते","धन्यवाद","अलविदा","माफ कीजिए"],answer:0},
+    {word:"Thank You",meaning:"धन्यवाद",question:"Choose the correct meaning.",options:["Good Morning","Thank You","Good Night","Sorry"],answer:1},
+    {word:"Beautiful",meaning:"सुंदर",question:"What does Beautiful mean?",options:["कठिन","तेज","सुंदर","बड़ा"],answer:2},
+    {word:"Water",meaning:"पानी",question:"Select the correct meaning of Water.",options:["आग","पानी","हवा","मिट्टी"],answer:1},
+    {word:"Friend",meaning:"दोस्त",question:"What is the Hindi meaning of Friend?",options:["शिक्षक","परिवार","दोस्त","विद्यार्थी"],answer:2}
+  ],
+
+  Hindi: [
+    {word:"नमस्ते",meaning:"Hello",question:"नमस्ते का English अर्थ क्या है?",options:["Hello","Goodbye","Sorry","Welcome"],answer:0},
+    {word:"धन्यवाद",meaning:"Thank You",question:"धन्यवाद का अर्थ क्या है?",options:["Please","Thank You","Good Night","Sorry"],answer:1},
+    {word:"सुंदर",meaning:"Beautiful",question:"सुंदर का English अर्थ क्या है?",options:["Difficult","Beautiful","Fast","Strong"],answer:1}
+  ],
+
+  Sanskrit: [
+    {word:"नमस्ते",meaning:"Greetings",question:"नमस्ते का अर्थ क्या है?",options:["Greetings","Water","Book","Food"],answer:0},
+    {word:"जलम्",meaning:"Water",question:"जलम् का अर्थ क्या है?",options:["Fire","Water","Earth","Sky"],answer:1},
+    {word:"फलम्",meaning:"Fruit",question:"फलम् का अर्थ क्या है?",options:["Flower","Tree","Fruit","Leaf"],answer:2}
+  ],
+
+  French: [
+    {word:"Bonjour",meaning:"Hello / Good morning",question:"What does Bonjour mean?",options:["Hello","Goodbye","Thank You","Sorry"],answer:0},
+    {word:"Merci",meaning:"Thank You",question:"What does Merci mean?",options:["Please","Thank You","Good Night","Welcome"],answer:1}
+  ],
+
+  Spanish: [
+    {word:"Hola",meaning:"Hello",question:"What does Hola mean?",options:["Hello","Goodbye","Sorry","Please"],answer:0},
+    {word:"Gracias",meaning:"Thank You",question:"What does Gracias mean?",options:["Welcome","Sorry","Thank You","Good Night"],answer:2}
+  ],
+
+  German: [
+    {word:"Hallo",meaning:"Hello",question:"What does Hallo mean?",options:["Hello","Good Night","Please","Sorry"],answer:0},
+    {word:"Danke",meaning:"Thank You",question:"What does Danke mean?",options:["Goodbye","Thank You","Welcome","Please"],answer:1}
+  ],
+
+  Japanese: [
+    {word:"こんにちは",meaning:"Hello",question:"What does こんにちは mean?",options:["Hello","Thank You","Goodbye","Sorry"],answer:0},
+    {word:"ありがとう",meaning:"Thank You",question:"What does ありがとう mean?",options:["Please","Thank You","Good Morning","Welcome"],answer:1}
+  ],
+
+  Korean: [
+    {word:"안녕하세요",meaning:"Hello",question:"What does 안녕하세요 mean?",options:["Hello","Goodbye","Sorry","Thank You"],answer:0},
+    {word:"감사합니다",meaning:"Thank You",question:"What does 감사합니다 mean?",options:["Please","Thank You","Welcome","Good Night"],answer:1}
+  ],
+
+  Chinese: [
+    {word:"你好",meaning:"Hello",question:"What does 你好 mean?",options:["Hello","Thank You","Goodbye","Sorry"],answer:0},
+    {word:"谢谢",meaning:"Thank You",question:"What does 谢谢 mean?",options:["Please","Welcome","Thank You","Good Night"],answer:2}
+  ],
+
+  Arabic: [
+    {word:"مرحبا",meaning:"Hello",question:"What does مرحبا mean?",options:["Hello","Goodbye","Thanks","Please"],answer:0},
+    {word:"شكرا",meaning:"Thank You",question:"What does شكرا mean?",options:["Sorry","Thank You","Welcome","Good Night"],answer:1}
+  ],
+
+  Russian: [
+    {word:"Привет",meaning:"Hello",question:"What does Привет mean?",options:["Hello","Thank You","Goodbye","Sorry"],answer:0},
+    {word:"Спасибо",meaning:"Thank You",question:"What does Спасибо mean?",options:["Please","Thank You","Welcome","Goodbye"],answer:1}
+  ],
+
+  Italian: [
+    {word:"Ciao",meaning:"Hello",question:"What does Ciao mean?",options:["Hello","Thank You","Good Night","Sorry"],answer:0},
+    {word:"Grazie",meaning:"Thank You",question:"What does Grazie mean?",options:["Please","Thank You","Welcome","Goodbye"],answer:1}
+  ],
+
+  Portuguese: [
+    {word:"Olá",meaning:"Hello",question:"What does Olá mean?",options:["Hello","Goodbye","Thanks","Please"],answer:0}
+  ],
+
+  Bengali: [
+    {word:"নমস্কার",meaning:"Hello",question:"What does নমস্কার mean?",options:["Hello","Goodbye","Thanks","Sorry"],answer:0}
+  ],
+
+  Tamil: [
+    {word:"வணக்கம்",meaning:"Hello",question:"What does வணக்கம் mean?",options:["Hello","Thank You","Goodbye","Please"],answer:0}
+  ],
+
+  Telugu: [
+    {word:"నమస్కారం",meaning:"Hello",question:"What does నమస్కారం mean?",options:["Hello","Thanks","Sorry","Goodbye"],answer:0}
+  ],
+
+  Marathi: [
+    {word:"नमस्कार",meaning:"Hello",question:"नमस्कार का English अर्थ क्या है?",options:["Hello","Goodbye","Sorry","Thank You"],answer:0}
+  ],
+
+  Punjabi: [
+    {word:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ",meaning:"Hello",question:"What does ਸਤ ਸ੍ਰੀ ਅਕਾਲ mean?",options:["Hello","Good Night","Thanks","Sorry"],answer:0}
+  ],
+
+  Urdu: [
+    {word:"سلام",meaning:"Hello / Greetings",question:"What does سلام mean?",options:["Hello","Goodbye","Thanks","Please"],answer:0}
+  ],
+
+  Gujarati: [
+    {word:"નમસ્તે",meaning:"Hello",question:"What does નમસ્તે mean?",options:["Hello","Thank You","Goodbye","Sorry"],answer:0}
+  ]
+};
+
+let currentLanguage = "";
+let currentIndex = 0;
+let xp = 0;
+let completed = 0;
+let answered = false;
+
+/* CREATE LANGUAGE CARDS */
+const grid = document.getElementById("languageGrid");
+
+languages.forEach(language => {
+  const card = document.createElement("div");
+  card.className = "language-card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = language.name;
+
+  const flag = document.createElement("div");
+  flag.className = "flag";
+  flag.textContent = language.flag;
+
+  const description = document.createElement("p");
+  description.textContent = "Interactive lessons and quizzes";
+
+  const button = document.createElement("button");
+  button.className = "start-btn";
+  button.textContent = "Start Learning";
+
+  button.addEventListener("click", () => startLanguage(language.name));
+
+  card.append(flag, heading, description, button);
+  grid.appendChild(card);
+});
+
+/* START COURSE */
+function startLanguage(language) {
+  currentLanguage = language;
+  currentIndex = 0;
+
+  if (!lessons[language] || lessons[language].length === 0) {
+    document.getElementById("lessonBox").innerHTML = `
+      <h2>📚 ${language} Course</h2>
+      <p>Detailed lessons for this language are coming soon.</p>
+    `;
+    return;
+  }
+
+  renderLesson();
+}
+
+/* SHOW QUESTION WITHOUT ANSWER */
+function renderLesson() {
+  const data = lessons[currentLanguage];
+  const item = data[currentIndex];
+
+  answered = false;
+
+  document.getElementById("lessonBox").innerHTML = `
+    <h2>📖 Learning ${currentLanguage}</h2>
+
+    <p>Lesson ${currentIndex + 1} of ${data.length}</p>
+
+    <div class="progress-track">
+      <div class="progress-fill"
+      style="width:${(currentIndex / data.length) * 100}%"></div>
+    </div>
+
+    <div class="word-card">
+      <h2>${item.word}</h2>
+      <p>📘 Learn this new word</p>
+    </div>
+
+    <h3 class="question-title">
+      ❓ ${item.question}
+    </h3>
+
+    <div class="options">
+      ${item.options.map((option,index) => `
+        <button class="option" type="button"
+        onclick="checkAnswer(${index}, this)">
+          ${option}
+        </button>
+      `).join("")}
+    </div>
+
+    <p class="feedback" id="feedback"></p>
+
+    <button class="main-btn" id="nextBtn"
+    onclick="nextLesson()" disabled>
+      Continue →
+    </button>
+  `;
+
+  document.getElementById("lessonBox").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+/* CHECK ANSWER */
+function checkAnswer(selected, button) {
+  if (answered) return;
+
+  answered = true;
+
+  const item = lessons[currentLanguage][currentIndex];
+  const buttons = document.querySelectorAll(".option");
+  const feedback = document.getElementById("feedback");
+
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (selected === item.answer) {
+    button.classList.add("correct");
+    xp += 10;
+    completed++;
+
+    feedback.textContent = "🎉 Excellent! Correct Answer! +10 XP";
+    feedback.style.color = "#35edac";
+
+  } else {
+    button.classList.add("wrong");
+    buttons[item.answer].classList.add("correct");
+
+    feedback.textContent =
+      "❌ Not quite! Correct answer: " + item.options[item.answer];
+
+    feedback.style.color = "#ff8b9c";
+  }
+
+  document.getElementById("xp").textContent = xp;
+  document.getElementById("completed").textContent = completed;
+  document.getElementById("level").textContent =
+    Math.floor(xp / 50) + 1;
+
+  document.getElementById("nextBtn").disabled = false;
+}
+
+/* NEXT LESSON */
+function nextLesson() {
+  const data = lessons[currentLanguage];
+
+  if (currentIndex < data.length - 1) {
+    currentIndex++;
+    renderLesson();
+  } else {
+    document.getElementById("lessonBox").innerHTML = `
+      <h2>🏆 Congratulations!</h2>
+      <p>You completed all available starter lessons in ${currentLanguage}.</p>
+      <p>⭐ Total XP: ${xp}</p>
+
+      <button class="main-btn"
+      onclick="startLanguage('${currentLanguage}')">
+        Practice Again
+      </button>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>

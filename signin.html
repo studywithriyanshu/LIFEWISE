@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEWISE | Sign In</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #25205a, #09091b 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: white;
+}
+
+/* Animated background */
+.background-glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.5;
+  z-index: -1;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.glow-one {
+  background: #8b35ff;
+  top: 5%;
+  left: 5%;
+}
+
+.glow-two {
+  background: #00c8ff;
+  bottom: 5%;
+  right: 5%;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  from { transform: translateY(-25px); }
+  to { transform: translateY(35px); }
+}
+
+/* 3D card */
+.signin-card {
+  width: 90%;
+  max-width: 420px;
+  padding: 40px 32px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #1d1b43, #101026);
+  border: 1px solid rgba(160, 120, 255, 0.6);
+  box-shadow:
+    0 20px 45px rgba(0,0,0,0.65),
+    0 0 25px rgba(133, 70, 255, 0.35),
+    inset 0 1px 2px rgba(255,255,255,0.15);
+  transform: perspective(1000px) rotateX(3deg);
+  transition: 0.4s ease;
+  text-align: center;
+  position: relative;
+}
+
+.signin-card:hover {
+  transform: perspective(1000px) rotateX(0deg) translateY(-7px);
+  box-shadow:
+    0 28px 55px rgba(0,0,0,0.7),
+    0 0 40px rgba(0, 200, 255, 0.35);
+}
+
+.robot {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 18px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #8d43ff, #00c8ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 43px;
+  box-shadow: 0 10px 25px rgba(0, 200, 255, 0.3);
+  transform: translateZ(30px);
+}
+
+h1 {
+  font-size: 29px;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #c58aff, #00e5ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: #b8b7d5;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+/* Input fields */
+.form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  color: #d9d5ff;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px 15px;
+  border-radius: 12px;
+  outline: none;
+  border: 1px solid #494477;
+  background: #0c0c22;
+  color: white;
+  font-size: 14px;
+  transition: 0.3s;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,0.4);
+}
+
+input:focus {
+  border-color: #00d9ff;
+  box-shadow: 0 0 15px rgba(0,217,255,0.3);
+}
+
+input::placeholder {
+  color: #77758f;
+}
+
+/* 3D button */
+.signin-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 13px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(100deg, #843cff, #087eff, #00c9d8);
+  box-shadow: 0 7px 0 #25206c, 0 12px 25px rgba(0,180,255,0.25);
+  transition: 0.2s;
+}
+
+.signin-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-3px);
+}
+
+.signin-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #25206c;
+}
+
+#signinMessage {
+  min-height: 22px;
+  margin-top: 17px;
+  font-size: 14px;
+  color: #00ffc8;
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 12px;
+  color: #00d9ff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-home:hover {
+  color: white;
+}
+
+.creator {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #39345f;
+  color: #aaa7ca;
+  font-size: 12px;
+}
+
+@media(max-width: 480px) {
+  .signin-card {
+    padding: 32px 23px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<div class="signin-card">
+
+  <div class="robot">🤖</div>
+
+  <h1>LIFEWISE</h1>
+  <p class="subtitle">Smart Technology, Better Future!</p>
+
+  <form id="signinForm">
+
+    <div class="form-group">
+      <label for="userName">👤 Your Name</label>
+      <input type="text" id="userName"
+      placeholder="Enter your name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="userEmail">📧 Email Address</label>
+      <input type="email" id="userEmail"
+      placeholder="Enter your email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="userPassword">🔒 Password</label>
+      <input type="password" id="userPassword"
+      placeholder="Enter password" minlength="6" required>
+    </div>
+
+    <button class="signin-btn" type="submit">
+      SIGN IN 🚀
+    </button>
+
+  </form>
+
+  <p id="signinMessage"></p>
+
+  <a href="index.html" class="back-home">
+    ← Back to Home
+  </a>
+
+  <p class="creator">Created By: Riyanshu Kumar</p>
+
+</div>
+
+<script>
+document.getElementById("signinForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("userName").value.trim();
+
+  document.getElementById("signinMessage").textContent =
+    "Welcome to LIFEWISE, " + name + "! 🎉";
+});
+</script>
+
+</body>
+</html>
