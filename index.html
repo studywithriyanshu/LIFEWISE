@@ -561,9 +561,110 @@ footer{
         font-size:23px;
     }
 }
+    /* QR CODE FLOATING BUTTON */
+.qr-float {
+    position: fixed;
+    right: 22px;
+    bottom: 25px;
+    z-index: 9999;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2px solid #00eaff;
+    background: linear-gradient(135deg,#8500ff,#007bff);
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #00aaff;
+}
+
+.qr-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #000b;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.qr-content {
+    background: #10183e;
+    border: 2px solid #8b5cff;
+    border-radius: 22px;
+    padding: 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 30px #713cff;
+    max-width: 330px;
+    width: 100%;
+}
+
+#qrcode {
+    background: white;
+    padding: 12px;
+    display: inline-block;
+    margin: 18px;
+    border-radius: 12px;
+}
+
+.qr-close {
+    display: block;
+    margin: 12px auto 0;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg,#a000ff,#008cff);
+    color: white;
+    cursor: pointer;
+}
 </style>
 </head>
+<button class="qr-float" onclick="openQR()" title="Share LIFEWISE">
+    <span>▦</span>
+</button>
 
+<div class="qr-modal" id="qrModal">
+    <div class="qr-content">
+        <h2>🌍 LIFEWISE</h2>
+        <p>Scan to Visit Our Website</p>
+
+        <div id="qrcode"></div>
+
+        <p>Smart Technology, Better Future!</p>
+
+        <button class="qr-close" onclick="closeQR()">
+            Close
+        </button>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let qrCreated = false;
+
+function openQR() {
+    document.getElementById("qrModal").style.display = "flex";
+
+    if (!qrCreated) {
+        new QRCode(document.getElementById("qrcode"), {
+            text: "https://studywithriyanshu.github.io/LIFEWISE/",
+            width: 200,
+            height: 200,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        qrCreated = true;
+    }
+}
+
+function closeQR() {
+    document.getElementById("qrModal").style.display = "none";
+}
+</script>
 <body>
 
 <!-- NAVIGATION -->
