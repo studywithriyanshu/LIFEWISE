@@ -1,604 +1,846 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" href="./favicon.png" type="image/png">
-<link rel="shortcut icon" href="./favicon.png" type="image/png">
-<!-- SOCIAL MEDIA SEO -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="LIFEWISE - Smart Technology, Better Future">
-<meta property="og:description" content="Learn, Practice and Grow with LIFEWISE. Explore NCERT Notes, Education, Career Guidance, Languages and Technology.">
-<meta property="og:url" content="https://studywithriyanshu.github.io/LIFEWISE/">
-<meta property="og:image" content="https://studywithriyanshu.github.io/LIFEWISE/favicon.png">
-
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="wY2XAPTSRYdXhlQk_bET9eybCqC7cNd2dqGnHtiO6lw" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFEWISE - Smart Future Assistant</title>
-<link rel="stylesheet" href="style.css">
+
+<title>LIFEWISE - Smart Technology, Better Future</title>
+
+<meta name="description" content="LIFEWISE - Your Smart Future Assistant. Explore education, NCERT notes, practice questions, career guidance, environment, languages and technology.">
+
+<meta name="author" content="Riyanshu Kumar">
+<meta name="robots" content="index, follow">
+
+<link rel="icon" type="image/png" href="./favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#03051d;
+    --panel:#090d32;
+    --text:#ffffff;
+    --muted:#c7d4f8;
+    --purple:#a100ff;
+    --blue:#008cff;
+    --cyan:#00eaff;
+}
 
 body{
-  font-family:Arial,sans-serif;
-  background:#03051c;
-  color:white;
-  overflow-x:hidden;
-}
-
-header{
-  min-height:88px;
-  padding:12px 2%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  background:#080923;
-  border-bottom:2px solid #653cff;
-  box-shadow:0 4px 25px #5d20ff;
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.brand-globe{font-size:48px}
-
-.brand h1{
-  font-size:35px;
-  font-style:italic;
-  background:linear-gradient(90deg,white,#a66aff,#00eaff);
-  color:transparent;
-  background-clip:text;
-}
-
-.brand p{
-  font-style:italic;
-  color:#c8c5ff;
-  font-size:14px;
-}
-
-nav{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  flex-wrap:wrap;
-}
-
-nav a, .more summary{
-  color:white;
-  text-decoration:none;
-  padding:12px 15px;
-  border-radius:14px;
-  font-size:14px;
-  cursor:pointer;
-  list-style:none;
-}
-
-nav a:hover, .more summary:hover, nav a.active{
-  background:linear-gradient(120deg,#761aff,#3c48ff);
-  box-shadow:0 0 18px #822cff;
-}
-
-.more{position:relative}
-
-.more-menu{
-  display:none;
-  position:absolute;
-  top:45px;
-  right:0;
-  min-width:180px;
-  padding:10px;
-  background:#101438;
-  border:1px solid #824bff;
-  border-radius:15px;
-  box-shadow:0 0 20px #642aff;
-}
-
-.more[open] .more-menu{display:grid}
-
-.more-menu a{display:block}
-
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-
-.header-actions select{
-  background:#101438;
-  color:white;
-  border:1px solid #7565ff;
-  padding:10px;
-  border-radius:20px;
-}
-
-.theme-btn,.profile-btn{
-  background:#171438;
-  color:white;
-  border:1px solid #a64dff;
-  border-radius:30px;
-  padding:10px 15px;
-  cursor:pointer;
-  font-size:20px;
-}
-
-.hero{
-  min-height:320px;
-  padding:35px 5% 55px;
-  display:grid;
-  grid-template-columns:1.05fr 1fr;
-  align-items:center;
-  gap:20px;
-  position:relative;
-  background:
-    radial-gradient(ellipse at 15% 40%,#4810a0 0,transparent 45%),
-    radial-gradient(ellipse at 75% 50%,#003e9b 0,transparent 50%),
-    linear-gradient(120deg,#080525,#030c35);
-  border-bottom:2px solid #4c36ff;
-}
-
-.hero-text h2{
-  font-size:clamp(28px,4vw,48px);
-  font-style:italic;
-  margin-bottom:5px;
-}
-
-.hero-text h1{
-  font-size:clamp(48px,7vw,78px);
-  font-style:italic;
-  font-weight:900;
-  background:linear-gradient(90deg,#fff,#8d7bff,#00eaff);
-  color:transparent;
-  background-clip:text;
-}
-
-.hero-text .motto{
-  font-size:clamp(17px,2.3vw,26px);
-  font-weight:bold;
-  color:#ffcc35;
-  margin:12px 0;
-}
-
-.hero-text .tagline{
-  font-size:21px;
-  font-style:italic;
-  color:#d8eaff;
-}
-
-.creator{
-  display:inline-block;
-  margin-top:20px;
-  padding:11px 20px;
-  border-radius:30px;
-  border:1px solid #a64dff;
-  background:#160b43;
-  box-shadow:0 0 18px #922bff;
-}
-
-.hero-art{
-  min-height:240px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:15px;
-  position:relative;
-}
-
-.robot{
-  font-size:clamp(90px,14vw,165px);
-  filter:drop-shadow(0 0 22px #00cfff);
-  animation:float 3s ease-in-out infinite;
-}
-
-.earth{
-  font-size:clamp(100px,15vw,170px);
-  filter:drop-shadow(0 0 25px #00dfff);
-  animation:float 4s ease-in-out infinite;
-}
-
-.future-text{
-  color:#c9d9ff;
-  font-size:21px;
-  font-style:italic;
-  text-align:center;
-}
-
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-12px)}
-}
-
-.search-box{
-  position:relative;
-  z-index:2;
-  max-width:710px;
-  margin:-30px auto 30px;
-  padding:8px;
-  display:flex;
-  gap:8px;
-  border:2px solid #8b62ff;
-  border-radius:35px;
-  background:#080b28;
-  box-shadow:0 0 22px #7c36ff;
-}
-
-.search-box input{
-  flex:1;
-  min-width:0;
-  background:transparent;
-  color:white;
-  border:none;
-  outline:none;
-  padding:12px 18px;
-  font-size:15px;
-}
-
-.search-box button{
-  border:none;
-  border-radius:30px;
-  padding:13px 27px;
-  color:white;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  background:linear-gradient(120deg,#7b00ff,#d000ff);
-  box-shadow:0 0 15px #a000ff;
-}
-
-.features{
-  padding:0 2% 30px;
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:20px;
-}
-
-.card{
-  min-height:155px;
-  padding:20px 15px;
-  border-radius:18px;
-  display:flex;
-  align-items:center;
-  gap:13px;
-  border:2px solid var(--glow);
-  background:linear-gradient(135deg,var(--bg1),var(--bg2));
-  box-shadow:0 0 13px var(--glow),inset 0 0 12px #ffffff12;
-  transition:.3s;
-}
-
-.card:hover{
-  transform:translateY(-7px) scale(1.02);
-  box-shadow:0 0 27px var(--glow);
-}
-
-.card-icon{
-  font-size:clamp(38px,5vw,65px);
-  min-width:65px;
-  text-align:center;
-  filter:drop-shadow(0 0 8px var(--glow));
-}
-
-.card-content{flex:1}
-
-.card h3{
-  font-size:20px;
-  margin-bottom:8px;
-}
-
-.card p{
-  font-size:14px;
-  line-height:1.4;
-  color:#f0edff;
-  min-height:40px;
-}
-
-.card a{
-  display:inline-block;
-  margin-top:9px;
-  padding:9px 16px;
-  color:white;
-  font-weight:bold;
-  text-decoration:none;
-  border-radius:25px;
-  background:linear-gradient(100deg,var(--glow),#593cff);
-  box-shadow:0 0 12px var(--glow);
-}
-
-.purple{--glow:#a52bff;--bg1:#210a58;--bg2:#080c35}
-.green{--glow:#65ff20;--bg1:#123d0b;--bg2:#061c12}
-.blue{--glow:#00cfff;--bg1:#063b82;--bg2:#08152f}
-.gold{--glow:#ffb000;--bg1:#654000;--bg2:#211000}
-.cyan{--glow:#00eaff;--bg1:#06455c;--bg2:#06172d}
-.yellow{--glow:#ffcf22;--bg1:#594300;--bg2:#201900}
-.pink{--glow:#ff20d5;--bg1:#56004c;--bg2:#200527}
-.rocket{--glow:#a52bff;--bg1:#171b70;--bg2:#071735}
-
-.stats{
-  margin-top:0;
-  padding:20px 3%;
-  background:#08091e;
-  border-top:2px solid #6244ff;
-  display:flex;
-  align-items:center;
-  justify-content:space-around;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-.stat{
-  text-align:center;
-  color:#e4e5ff;
-  font-size:14px;
-}
-
-.stat strong{
-  display:block;
-  font-size:21px;
-  color:#4deaff;
-}
-
-footer{
-  padding:18px;
-  text-align:center;
-  color:#aab5e8;
-  background:#030414;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    transition:.3s;
 }
 
 body.light{
-  background:#eef1ff;
-  color:#17132c;
+    --bg:#eaf1ff;
+    --panel:#ffffff;
+    --text:#111c40;
+    --muted:#39486b;
 }
-body.light header,body.light footer,body.light .stats{
-  background:#e1e5ff;
-  color:#17132c;
+
+a{
+    text-decoration:none;
+    color:inherit;
 }
-body.light .card{color:white}
-body.light .search-box{background:#fff}
-body.light .search-box input{color:#17132c}
+
+/* NAVBAR */
+
+.navbar{
+    min-height:88px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 25px;
+    background:rgba(3,5,29,.96);
+    border-bottom:2px solid #523cff;
+    box-shadow:0 5px 25px #381aff70;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    gap:15px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:250px;
+}
+
+.brand img{
+    width:85px;
+    height:65px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 10px #00bfff);
+}
+
+.brand h1{
+    font-size:34px;
+    font-weight:900;
+    font-style:italic;
+    letter-spacing:1px;
+    background:linear-gradient(90deg,#fff,#00c8ff,#a000ff);
+    background-clip:text;
+    color:transparent;
+}
+
+.brand p{
+    color:#d6e6ff;
+    font-size:13px;
+    font-style:italic;
+    font-weight:600;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.nav-links a{
+    padding:12px 15px;
+    border-radius:13px;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+    background:linear-gradient(120deg,#7500ff,#008cff);
+    box-shadow:0 0 18px #8b35ff;
+    transform:translateY(-2px);
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.nav-btn{
+    padding:12px 14px;
+    border:1px solid #665cff;
+    border-radius:25px;
+    background:#11143b;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.dropdown{
+    position:relative;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:45px;
+    left:0;
+    min-width:190px;
+    background:#10143d;
+    border:1px solid #763aff;
+    border-radius:14px;
+    padding:10px;
+    box-shadow:0 0 20px #702dff;
+    z-index:2000;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:11px;
+    border-radius:8px;
+}
+
+.dropdown-content a:hover{
+    background:#6422d8;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+/* HERO */
+
+.hero{
+    min-height:340px;
+    padding:40px 6%;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    background:
+    radial-gradient(circle at 60% 50%,#123fa8 0%,transparent 40%),
+    linear-gradient(110deg,#08052d,#061c59,#030b30);
+    border-bottom:2px solid #226bff;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:before{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#174eff;
+    filter:blur(150px);
+    opacity:.35;
+    right:10%;
+    top:0;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h3{
+    font-size:35px;
+    margin-bottom:0;
+}
+
+.hero-content h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:65px;
+    font-weight:900;
+    background:linear-gradient(90deg,#fff,#00caff,#873cff);
+    background-clip:text;
+    color:transparent;
+    margin:0 0 5px;
+}
+
+.hero-content h2{
+    font-size:25px;
+    background:linear-gradient(90deg,#ffde48,#00eaff,#a85aff);
+    background-clip:text;
+    color:transparent;
+}
+
+.hero-content p{
+    color:#e4eaff;
+    font-size:17px;
+    margin-top:10px;
+}
+
+.creator{
+    display:inline-block;
+    margin-top:20px;
+    padding:11px 23px;
+    border:1px solid #c16aff;
+    border-radius:30px;
+    background:#8a27ff35;
+    box-shadow:0 0 18px #963cff;
+    font-weight:600;
+}
+
+.hero-art{
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.hero-art .robot{
+    font-size:145px;
+    filter:drop-shadow(0 0 25px #00cfff);
+    animation:float 3s ease-in-out infinite;
+}
+
+.hero-art .earth{
+    font-size:100px;
+    display:inline-block;
+    filter:drop-shadow(0 0 22px #00eaff);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+}
+
+.hero-tag{
+    font-size:20px;
+    color:#fff;
+    font-style:italic;
+    margin-top:8px;
+}
+
+/* SEARCH */
+
+.search-area{
+    width:min(720px,90%);
+    margin:0 auto;
+    transform:translateY(-25px);
+    position:relative;
+    z-index:5;
+}
+
+.search-box{
+    display:flex;
+    background:#080c2d;
+    border:2px solid #3b9fff;
+    border-radius:40px;
+    padding:7px;
+    box-shadow:0 0 25px #008cff;
+}
+
+.search-box input{
+    flex:1;
+    min-width:0;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:white;
+    padding:12px 18px;
+    font-size:15px;
+}
+
+.search-box button{
+    border:none;
+    border-radius:30px;
+    padding:12px 28px;
+    color:white;
+    font-weight:700;
+    background:linear-gradient(120deg,#8b00ff,#087cff);
+    cursor:pointer;
+    box-shadow:0 0 15px #792cff;
+}
+
+/* CARDS */
+
+.section-title{
+    text-align:center;
+    margin:5px 0 25px;
+    font-size:30px;
+    color:#62eaff;
+    text-shadow:0 0 15px #008cff;
+}
+
+.cards{
+    padding:5px 25px 35px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+.card{
+    min-height:155px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:20px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#11163f,#080c27);
+    border:2px solid var(--card-color);
+    box-shadow:0 0 15px var(--card-glow);
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:before{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    background:var(--card-glow);
+    filter:blur(60px);
+    right:-20px;
+    top:-20px;
+}
+
+.card:hover{
+    transform:translateY(-9px) scale(1.02);
+    box-shadow:0 0 28px var(--card-glow);
+}
+
+.card-icon{
+    font-size:55px;
+    min-width:75px;
+    text-align:center;
+    position:relative;
+}
+
+.card-info{
+    position:relative;
+    z-index:1;
+}
+
+.card-info h3{
+    font-size:20px;
+    margin-bottom:7px;
+}
+
+.card-info p{
+    color:#dce6ff;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.explore{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 18px;
+    border-radius:25px;
+    color:white;
+    background:linear-gradient(120deg,var(--card-color),#333cff);
+    box-shadow:0 0 12px var(--card-glow);
+    font-size:13px;
+    font-weight:700;
+}
+
+.purple{--card-color:#a000ff;--card-glow:#a000ff;}
+.green{--card-color:#57ff00;--card-glow:#39ff00;}
+.blue{--card-color:#008cff;--card-glow:#008cff;}
+.gold{--card-color:#ffad00;--card-glow:#ffae00;}
+.cyan{--card-color:#00eaff;--card-glow:#00dfff;}
+.yellow{--card-color:#ffcf00;--card-glow:#ffcf00;}
+.pink{--card-color:#ff00d9;--card-glow:#ff00d9;}
+.rocket{--card-color:#8b35ff;--card-glow:#8b35ff;}
+
+/* ABOUT */
+
+.about{
+    margin:10px 25px 35px;
+    padding:35px;
+    text-align:center;
+    border:1px solid #b15aff;
+    border-radius:20px;
+    background:linear-gradient(120deg,#10153f,#071d4d);
+    box-shadow:0 0 20px #792cff70;
+}
+
+.about h2{
+    color:#62ffe2;
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.about p{
+    max-width:850px;
+    margin:auto;
+    color:#dce8ff;
+    line-height:1.9;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050821;
+    border-top:2px solid #753cff;
+    padding:25px 20px;
+    text-align:center;
+}
+
+.footer-stats{
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.stat{
+    padding:10px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.stat strong{
+    color:#5deaff;
+    font-size:18px;
+}
+
+.footer-tag{
+    margin-top:22px;
+    color:#ffe35c;
+    font-size:19px;
+    font-weight:700;
+}
+
+/* MOBILE */
 
 @media(max-width:1000px){
-  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero{grid-template-columns:1fr 1fr}
+    .navbar{
+        flex-wrap:wrap;
+    }
+
+    .nav-links{
+        justify-content:center;
+    }
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
 }
 
 @media(max-width:650px){
-  header{justify-content:center}
-  nav{width:100%}
-  .header-actions{justify-content:center}
-  .hero{grid-template-columns:1fr;text-align:center}
-  .hero-art{min-height:160px}
-  .features{grid-template-columns:1fr}
-  .card{min-height:140px}
-  .search-box{margin:15px 4% 25px}
+    .navbar{
+        padding:12px;
+    }
+
+    .brand{
+        min-width:unset;
+    }
+
+    .brand img{
+        width:55px;
+        height:50px;
+    }
+
+    .brand h1{
+        font-size:25px;
+    }
+
+    .nav-links{
+        width:100%;
+        gap:4px;
+    }
+
+    .nav-links a{
+        padding:8px;
+        font-size:11px;
+    }
+
+    .nav-right{
+        width:100%;
+        justify-content:center;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:35px 15px;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .hero-content h3{
+        font-size:26px;
+    }
+
+    .hero-content h2{
+        font-size:19px;
+    }
+
+    .hero-art .robot{
+        font-size:95px;
+    }
+
+    .hero-art .earth{
+        font-size:70px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+        padding:5px 15px 25px;
+        gap:16px;
+    }
+
+    .card{
+        min-height:135px;
+    }
+
+    .about{
+        margin:10px 15px 25px;
+        padding:22px;
+    }
+
+    .section-title{
+        font-size:23px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">
-    <div class="brand-globe">🌍</div>
-    <div>
-      <h1>LIFEWISE</h1>
-      <p>Smart Future Assistant</p>
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="./index.html" class="brand">
+        <img src="./favicon.png.jpeg" alt="LIFEWISE Logo">
+        <div>
+            <h1>LIFEWISE</h1>
+            <p>Smart Future Assistant</p>
+        </div>
+    </a>
+
+    <nav class="nav-links">
+        <a href="./index.html" class="active">⌂ Home</a>
+        <a href="./education.html">📘 Education</a>
+        <a href="./eco.html">🌱 Eco Assistant</a>
+        <a href="./calculator.html">🧮 Calculator</a>
+
+        <div class="dropdown">
+            <a href="#">▦ More⌄</a>
+            <div class="dropdown-content">
+                <a href="./language.html">🌐 Language World</a>
+                <a href="./career.html">🎯 Career Guide</a>
+                <a href="./planner.html">📅 Daily Planner</a>
+                <a href="./knowledge.html">💡 Knowledge Hub</a>
+                <a href="./innovation.html">🚀 Innovation Zone</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="nav-right">
+        <div class="dropdown">
+            <button class="nav-btn">🌐 EN ⌄</button>
+            <div class="dropdown-content">
+                <a href="#" onclick="setLanguage('EN')">English</a>
+                <a href="#" onclick="setLanguage('HI')">हिन्दी</a>
+            </div>
+        </div>
+
+        <button class="nav-btn" onclick="toggleTheme()" title="Change Theme">☀️</button>
+
+        <a href="./signin.html" class="nav-btn">👤</a>
     </div>
-  </div>
 
-  <nav>
-    <a class="active" href="index.html">🏠 Home</a>
-    <a href="education.html">📘 Education</a>
-    <a href="eco.html">🌱 Eco Assistant</a>
-    <a href="calculator.html">🧮 Calculator</a>
-
-    <details class="more">
-      <summary>▦ More ⌄</summary>
-      <div class="more-menu">
-        <a href="language.html">🌐 Language World</a>
-        <a href="career.html">🎯 Career Guide</a>
-        <a href="planner.html">📅 Daily Planner</a>
-        <a href="knowledge.html">💡 Knowledge Hub</a>
-        <a href="innovation.html">🚀 Innovation Zone</a>
-      </div>
-    </details>
-  </nav>
-
-  <div class="header-actions">
-    <select id="languageSelect" aria-label="Language">
-      <option value="EN">🌐 EN</option>
-      <option value="HI">🌐 HI</option>
-    </select>
-    <button class="theme-btn" onclick="toggleTheme()" title="Change theme">☀️</button>
-    <a class="profile-btn" href="signin.html" aria-label="Sign In">👤</a>
-  </div>
 </header>
 
+<!-- HERO SECTION -->
+
 <section class="hero">
-  <div class="hero-text">
-    <h2>Welcome to</h2>
-    <h1>LIFEWISE</h1>
-    <div class="motto">Explore • Learn • Innovate • Grow</div>
-    <p class="tagline">Smart Technology, Better Future!</p>
-    <div class="creator">👑 Created By: Riyanshu Kumar</div>
-  </div>
 
-  <div class="hero-art">
-    <div class="robot">🤖</div>
-    <div class="earth">🌍</div>
-    <div class="future-text">A Smarter<br>Tomorrow<br>Together... 🌱</div>
-  </div>
-</section>
-<section class="about-lifewise">
-  <h2>🌟 ABOUT LIFEWISE</h2>
+    <div class="hero-content">
+        <h3>Welcome to</h3>
+        <h1>LIFEWISE</h1>
+        <h2>Explore • Learn • Innovate • Grow</h2>
 
-  <h3>Your Smart Future Assistant</h3>
+        <p>Smart Technology, Better Future!</p>
 
-  <p>
-    LIFEWISE is an innovative educational and smart technology
-    platform designed to make learning easier, smarter and more
-    interesting for everyone.
-  </p>
+        <div class="creator">
+            👑 Created By: Riyanshu Kumar
+        </div>
+    </div>
 
-  <p>
-    It brings Education, Environmental Awareness, Smart Calculations,
-    Language Learning, Career Guidance, Student Planning,
-    General Knowledge and Future Innovation together in one place.
-  </p>
+    <div class="hero-art">
+        <span class="robot">🤖</span>
+        <span class="earth">🌍</span>
+        <div class="hero-tag">
+            A Smarter Tomorrow Together... 🌱
+        </div>
+    </div>
 
-  <p>
-    Our mission is to help students learn new things, improve their
-    knowledge, develop useful skills and prepare for a brighter future.
-  </p>
-
-  <div class="about-highlight">
-    <span>📚 Learn</span>
-    <span>🌱 Protect</span>
-    <span>💡 Discover</span>
-    <span>🚀 Innovate</span>
-    <span>🌍 Grow</span>
-  </div>
-
-  <h3 class="about-motto">
-    Smart Technology, Better Future!
-  </h3>
-
-  <p class="about-creator">👑 Created By: Riyanshu Kumar</p>
 </section>
 
-<div class="search-box">
-  <input id="searchInput" type="search"
-    placeholder="🔍 Search anything... (e.g. Photosynthesis, Career, Quiz)">
-  <button onclick="searchCards()">Search</button>
+<!-- SEARCH -->
+
+<div class="search-area">
+    <div class="search-box">
+        <input id="searchInput" type="text"
+        placeholder="Search anything... (e.g. Photosynthesis, Career, Quiz)">
+
+        <button onclick="searchWebsite()">Search</button>
+    </div>
 </div>
 
-<section class="features" id="features">
+<!-- FEATURES -->
 
-  <div class="card purple">
-    <div class="card-icon">📚</div>
-    <div class="card-content">
-      <h3>Smart Education</h3>
-      <p>Learn with Fun – Class 1 to 12. Quiz, Notes & More!</p>
-      <a href="education.html">Explore →</a>
-    </div>
-  </div>
+<h2 class="section-title">✨ EXPLORE LIFEWISE FEATURES ✨</h2>
 
-  <div class="card green">
-    <div class="card-icon">🌱</div>
-    <div class="card-content">
-      <h3>Eco Assistant</h3>
-      <p>Save Earth – Get Tips, Learn About Environment!</p>
-      <a href="eco.html">Explore →</a>
-    </div>
-  </div>
+<section class="cards" id="featureCards">
 
-  <div class="card blue">
-    <div class="card-icon">🧮</div>
-    <div class="card-content">
-      <h3>Smart Calculator</h3>
-      <p>Calculate Easily – From Basic to Advanced!</p>
-      <a href="calculator.html">Explore →</a>
-    </div>
-  </div>
+    <a href="./education.html" class="card purple">
+        <div class="card-icon">📚</div>
+        <div class="card-info">
+            <h3>Smart Education</h3>
+            <p>Learn with Fun – Class 1 to 12. Quiz, Notes & More!</p>
+            <span class="explore">Explore →</span>
+        </div>
+    </a>
 
-  <div class="card gold">
-    <div class="card-icon">🌐</div>
-    <div class="card-content">
-      <h3>Language World</h3>
-      <p>Learn English, Hindi & Many More Languages!</p>
-      <a href="language.html">Explore →</a>
-    </div>
-  </div>
+    <a href="./eco.html" class="card green">
+        <div class="card-icon">🌱</div>
+        <div class="card-info">
+            <h3>Eco Assistant</h3>
+            <p>Save Earth – Get Tips, Learn About Environment!</p>
+            <span class="explore">Explore →</span>
+        </div>
+    </a>
 
-  <div class="card cyan">
-    <div class="card-icon">🎯</div>
-    <div class="card-content">
-      <h3>Career Guide</h3>
-      <p>Explore Your Dream Career with Expert Guidance!</p>
-      <a href="career.html">Explore →</a>
-    </div>
-  </div>
+    <a href="./calculator.html" class="card blue">
+        <div class="card-icon">🧮</div>
+        <div class="card-info">
+            <h3>Smart Calculator</h3>
+            <p>Calculate Easily – From Basic to Advanced!</p>
+            <span class="explore">Explore →</span>
+        </div>
+    </a>
 
-  <div class="card yellow">
-    <div class="card-icon">📅</div>
-    <div class="card-content">
-      <h3>Daily Planner</h3>
-      <p>Organize Your Day – Plan, Track & Achieve!</p>
-      <a href="planner.html">Explore →</a>
-    </div>
-  </div>
+    <a href="./language.html" class="card gold">
+        <div class="card-icon">🌐</div>
+        <div class="card-info">
+            <h3>Language World</h3>
+            <p>Learn English, Hindi & Many More Languages!</p>
+            <span class="explore">Explore →</span>
+        </div>
+    </a>
 
-  <div class="card pink">
-    <div class="card-icon">💡</div>
-    <div class="card-content">
-      <h3>Knowledge Hub</h3>
-      <p>Discover Amazing Facts About Science & More!</p>
-      <a href="knowledge.html">Explore →</a>
-    </div>
-  </div>
+    <a href="./career.html" class="card cyan">
+        <div class="card-icon">🎯</div>
+        <div class="card-info">
+            <h3>Career Guide</h3>
+            <p>Explore Your Dream Career with Expert Guidance!</p>
+            <span class="explore">Explore →</span>
+        </div>
+    </a>
 
-  <div class="card rocket">
-    <div class="card-icon">🚀</div>
-    <div class="card-content">
-      <h3>Innovation Zone</h3>
-      <p>Explore Future Technology & New Ideas!</p>
-      <a href="innovation.html">Explore →</a>
-    </div>
-  </div>
+    <a href="./planner.html" class="card yellow">
+        <div class="card-icon">📅</div>
+        <div class="card-info">
+            <h3>Daily Planner</h3>
+            <p>Organize Your Day – Plan, Track & Achieve!</p>
+            <span class="explore">Explore →</span>
+        </div>
+    </a>
+
+    <a href="./knowledge.html" class="card pink">
+        <div class="card-icon">💡</div>
+        <div class="card-info">
+            <h3>Knowledge Hub</h3>
+            <p>Discover Amazing Facts About Science & More!</p>
+            <span class="explore">Explore →</span>
+        </div>
+    </a>
+
+    <a href="./innovation.html" class="card rocket">
+        <div class="card-icon">🚀</div>
+        <div class="card-info">
+            <h3>Innovation Zone</h3>
+            <p>Explore Future Technology & New Ideas!</p>
+            <span class="explore">Explore →</span>
+        </div>
+    </a>
 
 </section>
 
-<section class="stats">
-  <div class="stat"><strong>▥ 100%</strong>Smart Learning</div>
-  <div class="stat"><strong>🌱 Go Green</strong>Save Environment</div>
-  <div class="stat"><strong>🌿 Together for a Smarter & Greener Future</strong></div>
-  <div class="stat"><strong>∞</strong>Infinite Possibilities</div>
-  <div class="stat">© 2026 LIFEWISE<br>All Rights Reserved</div>
+<!-- ABOUT -->
+
+<section class="about">
+    <h2>🌟 ABOUT LIFEWISE</h2>
+    <p>
+        LIFEWISE is your Smart Future Assistant.
+        Our mission is to make learning simple, interesting
+        and enjoyable. Explore education, technology,
+        environment, career guidance and knowledge
+        — all in one place.
+        <br><br>
+        <strong>Learn • Practice • Innovate • Grow</strong>
+    </p>
 </section>
+
+<!-- FOOTER -->
 
 <footer>
-  <p>LIFEWISE | Smart Technology, Better Future!</p>
-  <p>Created By: Riyanshu Kumar</p>
-  <p><a href="index.html" style="color:#54eaff">Home</a></p>
+
+    <div class="footer-stats">
+
+        <div class="stat">
+            📊 <strong>Smart Learning</strong>
+            <br>Learn Every Day
+        </div>
+
+        <div class="stat">
+            🌱 <strong>Go Green</strong>
+            <br>Save Environment
+        </div>
+
+        <div class="stat">
+            🌿 <strong>Together for a Smarter & Greener Future</strong>
+        </div>
+
+        <div class="stat">
+            ♾️ <strong>Infinite Possibilities</strong>
+        </div>
+
+        <div class="stat">
+            © 2026 LIFEWISE
+            <br>All Rights Reserved
+        </div>
+
+    </div>
+
+    <div class="footer-tag">
+        Dream Big • Learn Better • Achieve More!
+    </div>
+
 </footer>
 
 <script>
-function searchCards(){
-  const query=document.getElementById("searchInput").value
-    .trim().toLowerCase();
-  const cards=document.querySelectorAll(".card");
-  let found=0;
 
-  cards.forEach(card=>{
-    const match=card.innerText.toLowerCase().includes(query);
-    card.style.display=(!query||match)?"flex":"none";
-    if(query&&match)found++;
-  });
-
-  if(query&&found===0){
-    alert("No matching feature found. Try another word.");
-  }
-}
-
-document.getElementById("searchInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter")searchCards();
-});
+/* THEME SWITCH */
 
 function toggleTheme(){
-  document.body.classList.toggle("light");
+    document.body.classList.toggle("light");
 }
 
-document.getElementById("languageSelect").addEventListener("change",e=>{
-  if(e.target.value==="HI"){
-    alert("Hindi language option selected. Full Hindi translation can be added next.");
-  }
+/* LANGUAGE BUTTON */
+
+function setLanguage(lang){
+    alert(
+        lang === "HI"
+        ? "Hindi language option selected. Full translation can be added next."
+        : "English language selected."
+    );
+}
+
+/* WEBSITE SEARCH */
+
+function searchWebsite(){
+
+    const input = document.getElementById("searchInput");
+    const query = input.value.trim().toLowerCase();
+
+    if(!query){
+        alert("Please type something to search!");
+        input.focus();
+        return;
+    }
+
+    const pages = [
+        {name:"education",url:"./education.html",keywords:["education","study","notes","ncert","class","quiz","question","पढ़ाई","नोट्स"]},
+        {name:"eco",url:"./eco.html",keywords:["eco","environment","nature","pollution","earth","पर्यावरण","प्रकृति"]},
+        {name:"calculator",url:"./calculator.html",keywords:["calculator","math","calculate","गणित"]},
+        {name:"language",url:"./language.html",keywords:["language","english","hindi","भाषा"]},
+        {name:"career",url:"./career.html",keywords:["career","job","future","profession","करियर"]},
+        {name:"planner",url:"./planner.html",keywords:["planner","plan","routine","study plan","योजना"]},
+        {name:"knowledge",url:"./knowledge.html",keywords:["knowledge","facts","science","general knowledge","ज्ञान"]},
+        {name:"innovation",url:"./innovation.html",keywords:["innovation","technology","robot","ai","space","तकनीक"]}
+    ];
+
+    const found = pages.find(page =>
+        page.keywords.some(word => query.includes(word))
+    );
+
+    if(found){
+        window.location.href = found.url;
+    }else{
+        alert("No matching LIFEWISE page found. Please try another keyword.");
+    }
+}
+
+document.getElementById("searchInput")
+.addEventListener("keydown",function(event){
+    if(event.key==="Enter"){
+        searchWebsite();
+    }
 });
+
 </script>
 
 </body>
