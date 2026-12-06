@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | LIFEWISE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #08091c;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #8b00ff;
+    filter: blur(180px);
+    opacity: .25;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #007bff;
+    filter: blur(180px);
+    opacity: .2;
+    bottom: -150px;
+    right: -100px;
+    z-index: -1;
+}
+
+header {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,30,.8);
+    border-bottom: 1px solid #ffffff20;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(90deg,#00eaff,#b300ff,#ff00a8);
+    background-clip: text;
+    color: transparent;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #00eaff;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px 65px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid #00eaff;
+    border-radius: 30px;
+    color: #00eaff;
+    margin-bottom: 22px;
+    box-shadow: 0 0 15px #00eaff55;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 75px);
+    font-weight: 900;
+    background: linear-gradient(90deg,#00eaff,#b000ff,#ff00b7);
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 20px auto;
+    color: #c4c5dc;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.section {
+    padding: 45px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 35px;
+    color: #fff;
+}
+
+.section-title span {
+    color: #00eaff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 30px 25px;
+    background: linear-gradient(145deg,#171a3d,#101128);
+    border: 1px solid #ffffff25;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px #0008;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #00eaff;
+    box-shadow: 0 0 25px #00eaff45;
+}
+
+.card .emoji {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 22px;
+    color: #00eaff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c3c6df;
+    line-height: 1.7;
+}
+
+.mission {
+    text-align: center;
+    background: linear-gradient(120deg,#18153e,#211044,#101c3b);
+    border: 1px solid #a855f755;
+    border-radius: 25px;
+    padding: 45px 25px;
+    box-shadow: 0 0 30px #9b00ff20;
+}
+
+.mission p {
+    max-width: 850px;
+    margin: auto;
+    color: #d0d2e9;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.creator {
+    text-align: center;
+    max-width: 650px;
+    margin: auto;
+    padding: 40px 25px;
+    background: linear-gradient(145deg,#171a3d,#101128);
+    border: 1px solid #b000ff80;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #9d00ff30;
+}
+
+.creator .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    background: linear-gradient(135deg,#00eaff,#a000ff,#ff00a8);
+    box-shadow: 0 0 25px #8c00ff80;
+}
+
+.creator h2 {
+    color: #00eaff;
+    margin-bottom: 10px;
+}
+
+.creator p {
+    color: #c4c5dc;
+    line-height: 1.7;
+}
+
+footer {
+    margin-top: 60px;
+    text-align: center;
+    padding: 30px 15px;
+    background: #080817;
+    border-top: 1px solid #ffffff20;
+    color: #aaaec8;
+    line-height: 2;
+}
+
+footer span {
+    color: #00eaff;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    .section {
+        padding: 35px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LIFEWISE</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="education.html">Education</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="tag">✦ SMART LEARNING • SMART FUTURE ✦</div>
+    <h1>ABOUT LIFEWISE</h1>
+    <p>
+        Welcome to LIFEWISE – a smart educational platform
+        designed to make learning easier, smarter and more
+        exciting through the power of technology.
+    </p>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Who We <span>Are</span></h2>
+    <div class="mission">
+        <p>
+            LIFEWISE is an educational and knowledge-based
+            website created to help students explore learning,
+            creativity, innovation and technology in one place.
+            Our platform brings together useful learning
+            resources and smart digital tools to support
+            students in their educational journey.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Our <span>Features</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">📚</div>
+            <h3>Smart Education</h3>
+            <p>Explore educational notes and learning resources
+            designed to support students.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌐</div>
+            <h3>Language Learning</h3>
+            <p>Discover languages and improve communication
+            through interactive learning.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🧮</div>
+            <h3>Smart Calculator</h3>
+            <p>Use a convenient digital calculator for
+            everyday mathematical calculations.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🚀</div>
+            <h3>Career Guide</h3>
+            <p>Explore career ideas and discover different
+            opportunities for the future.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📅</div>
+            <h3>Daily Planner</h3>
+            <p>Organize your daily tasks, goals and
+            study schedule effectively.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌱</div>
+            <h3>Eco Learning</h3>
+            <p>Learn about environmental awareness and
+            sustainable living.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Our Mission & <span>Vision</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">🎯</div>
+            <h3>Our Mission</h3>
+            <p>To make learning accessible, useful and
+            interesting for students with the help
+            of digital technology.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌟</div>
+            <h3>Our Vision</h3>
+            <p>To encourage knowledge, creativity and
+            innovation and help students prepare
+            for a smarter future.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Meet the <span>Creator</span></h2>
+
+    <div class="creator">
+        <div class="avatar">👨‍💻</div>
+        <h2>Riyanshu Kumar</h2>
+        <p>
+            Creator of LIFEWISE
+        </p>
+        <p>
+            A student project built with creativity,
+            learning and a vision to make education
+            smarter through technology.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <h2 class="logo">LIFEWISE</h2>
+    <p>Smart Learning • Smart Future</p>
+    <p>Created by <span>Riyanshu Kumar</span></p>
+    <p>© 2026 LIFEWISE. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

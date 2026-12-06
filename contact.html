@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | LIFEWISE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #08091c;
+    color: white;
+}
+
+header {
+    background: #11132e;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(90deg,#00eaff,#a000ff,#ff00a8);
+    background-clip: text;
+    color: transparent;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #00eaff;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 15px 35px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    background: linear-gradient(90deg,#00eaff,#b000ff,#ff00a8);
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #c7c7df;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 25px auto 65px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 25px;
+}
+
+.card {
+    background: #151735;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #743cff;
+    box-shadow: 0 0 20px #743cff35;
+}
+
+.card h2 {
+    color: #00eaff;
+    margin-bottom: 22px;
+}
+
+.card p {
+    color: #d4d4e8;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.card strong {
+    color: #ff65dc;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #090b20;
+    border: 1px solid #6746b8;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 10px #00eaff55;
+}
+
+textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg,#007bff,#9700ff,#ed00a8);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    box-shadow: 0 0 20px #a000ff;
+}
+
+.note {
+    font-size: 12px;
+    color: #aaaac5;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+footer {
+    background: #11132e;
+    text-align: center;
+    padding: 25px;
+    color: #aaaac5;
+    border-top: 1px solid #743cff;
+}
+
+@media(max-width:700px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    header {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ LIFEWISE</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Contact Us</h1>
+    <p>
+        We value your ideas, questions and suggestions.<br>
+        Connect with LIFEWISE!
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Get In Touch</h2>
+
+        <p>
+            Welcome to LIFEWISE, a smart learning
+            platform designed to make education
+            simple, useful and interesting.
+        </p>
+
+        <p>
+            <strong>Website:</strong><br>
+            studywithriyanshu.github.io/LIFEWISE/
+        </p>
+
+        <p>
+            <strong>Created By:</strong><br>
+            Riyanshu Kumar
+        </p>
+
+        <p>
+            <strong>Our Goal:</strong><br>
+            Learn • Explore • Grow
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Send Us a Message</h2>
+
+        <form id="contactForm">
+
+            <input type="text"
+            id="name"
+            placeholder="Your Full Name"
+            required>
+
+            <input type="email"
+            id="email"
+            placeholder="Your Email Address"
+            required>
+
+            <input type="text"
+            id="subject"
+            placeholder="Message Subject"
+            required>
+
+            <textarea id="message"
+            placeholder="Write your message..."
+            required></textarea>
+
+            <button type="submit">
+                Send Message ✉
+            </button>
+
+        </form>
+
+        <p class="note">
+            This form is a demonstration.
+            It does not send messages to LIFEWISE yet.
+            A form service must be connected to receive messages.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 LIFEWISE | All Rights Reserved
+    <br><br>
+    Designed by Riyanshu Kumar
+</footer>
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Thank you for contacting LIFEWISE!");
+
+    this.reset();
+
+});
+</script>
+
+</body>
+</html>
